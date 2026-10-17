@@ -430,24 +430,6 @@ WhenKeyPressed(end)
 
 WhenBroadcastReceived(Domemory.exe)
 {
-    EDITQONLY = 0;
-    CARDID = 1;
-    SECONDBAR = "";
-    Forever
-    {
-        If (LearnMode == 0)
-        {
-            Finaltext = Operator.Join(Operator.Join("DOMEMORY v1.4 ███------------------------------------------------------------------------------E)dit Q)uestion A)nswer G)o To P)rev N)ext L)earn R)eset C)reate Ctrl+V)Paste T)rade Q&A  D)uplicate ", "-)Delete S)uspend"), " Ctrl+C)Leave Ctrl+X)Exit editing mode------------------------------------------------------------------------------");
-        }
-        Else
-        {
-            Finaltext = "DOMEMORY v1.4 ███------------------------------------------------------------------------------[Learning Mode]                                                                                                                                             ------------------------------------------------------------------------------";
-        }
-    }
-}
-
-WhenBroadcastReceived(Domemory.exe)
-{
     Forever
     {
         If ((Not (Sensing.MouseDown())) And (firstclick > ""))
@@ -462,7 +444,7 @@ WhenBroadcastReceived(Domemory.exe)
                 }
                 Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
                 bedit = JOINSTRING STRING;
-                Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("`````````y79t3cj1x8o1omZ");
+                Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
                 bedit = JOINSTRING STRING;
                 Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
                 {
@@ -473,6 +455,24 @@ WhenBroadcastReceived(Domemory.exe)
             }
             firstclick = "";
             lastclick = "";
+        }
+    }
+}
+
+WhenBroadcastReceived(Domemory.exe)
+{
+    EDITQONLY = 0;
+    CARDID = 1;
+    SECONDBAR = "";
+    Forever
+    {
+        If (LearnMode == 0)
+        {
+            Finaltext = Operator.Join(Operator.Join("DOMEMORY v1.4 ███------------------------------------------------------------------------------E)dit Q)uestion A)nswer G)o To P)rev N)ext L)earn R)eset C)reate Ctrl+V)Paste T)rade Q&A  D)uplicate ", "-)Delete S)uspend"), " Ctrl+C)Leave Ctrl+X)Exit editing mode------------------------------------------------------------------------------");
+        }
+        Else
+        {
+            Finaltext = "DOMEMORY v1.4 ███------------------------------------------------------------------------------[Learning Mode]                                                                                                                                             ------------------------------------------------------------------------------";
         }
     }
 }
@@ -1523,7 +1523,7 @@ If (Sensing.Timer() > 0.05)
     }
     Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
     bedit = JOINSTRING STRING;
-    Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("`````````y79t3cj1x8o1omZ");
+    Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
     bedit = JOINSTRING STRING;
     Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
     {
@@ -1535,25 +1535,6 @@ If (Sensing.Timer() > 0.05)
 firstclick = "";
 lastclick = "";
 
-If (Sensing.Timer() > 0.05)
-{
-    If (firstclick > lastclick)
-    {
-        fcc = lastclick;
-        firstclick = lastclick;
-        lastclick = fcc;
-    }
-    Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
-    bedit = JOINSTRING STRING;
-    Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("`````````y79t3cj1x8o1omZ");
-    bedit = JOINSTRING STRING;
-    Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
-    {
-        Call kill first(1) chars from string(bedit) or at chr("");
-        bedit = JOINSTRING STRING;
-    }
-    List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\clipboard"), bedit);
-}
 firstclick = "";
 lastclick = "";
 
@@ -1596,14 +1577,6 @@ Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operat
 Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
 
 Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
-
-("" == 1);
-
-List.IndexOf(Name, "c:\registry\clipbard");
-
-Data[List.IndexOf(Name, "c:\registry\clipbard")];
-
-(((INSMODE == 1) And (cursor location < Variable.Length(TextEdit))) And (Not ((Operator.LetterOf(TextEdit, (cursor location - 1)) == "☙"))));
 
 
 //----- Costumes ------------------------------------------------------------------------------------------------------

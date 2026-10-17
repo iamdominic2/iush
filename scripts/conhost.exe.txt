@@ -52,7 +52,7 @@ WhenGreenFlagClicked()
                     }
                     Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
                     bedit = JOINSTRING STRING;
-                    Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("`````````y79t3cj1x8o1omZ");
+                    Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
                     bedit = JOINSTRING STRING;
                     Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
                     {
@@ -305,11 +305,11 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                 }
                 If Operator.Contains(cmd, "&")
                 {
-                    Call first((andfinder - 1)) chars from string(cmd) terminateelse("neeabbee3qtb53qb");
+                    Call first((andfinder - 1)) chars from string(cmd) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼");
                 }
                 Else
                 {
-                    Call first((andfinder - 0)) chars from string(cmd) terminateelse("neeabbee3qtb53qb");
+                    Call first((andfinder - 0)) chars from string(cmd) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼");
                 }
                 exenow = JOINSTRING STRING;
                 Call kill first(andfinder) chars from string(cmd) or at chr("");
@@ -317,7 +317,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
             }
             If Operator.Contains(cmd, "#LITERAL&")
             {
-                Call first((Variable.Length(cmd) - 9)) chars from string(cmd) terminateelse("neeabbee3qtb53qb");
+                Call first((Variable.Length(cmd) - 9)) chars from string(cmd) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼");
                 exenow = JOINSTRING STRING;
             }
             JOINSTRING STRING = orgmode;
@@ -554,7 +554,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                     TextEdit = JOINSTRING STRING;
                                                                                     If (Operator.LetterOf(TextEdit, Variable.Length(TextEdit)) == "\")
                                                                                     {
-                                                                                        Call first((Variable.Length(TextEdit) - 1)) chars from string(TextEdit) terminateelse("NEVE*GRYG#NQ*&C*O$@!C^X~csatuvahjabhv\]");
+                                                                                        Call first((Variable.Length(TextEdit) - 1)) chars from string(TextEdit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
                                                                                         TextEdit = JOINSTRING STRING;
                                                                                     }
                                                                                     Call MDONctsletter("\") from(TextEdit) md("\");
@@ -1882,31 +1882,7 @@ Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
 Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
 Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
 
-Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
-
-Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
-
-Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], "\"), "hi");
-
-List.ContainsItem(Name, Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], Operator.Join("\", TextEdit)));
-
-List.ContainsItem(Name, "thing");
-
-Operator.Join("apple ", Operator.Join("\", TextEdit));
-
 a;
-
-Sensing.KeyPressed(c);
-
-Sensing.KeyPressed(c);
-
-Sensing.KeyPressed(c);
-
-Sensing.KeyPressed(c);
-
-Sensing.KeyPressed(c);
-
-Sensing.KeyPressed(c);
 
 
 //----- Costumes ------------------------------------------------------------------------------------------------------

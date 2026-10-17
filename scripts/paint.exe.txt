@@ -269,20 +269,6 @@ Define Key(string s) (warp=false)
     }
 }
 
-Define kill first(string n) chars from string(string string) or at chr(string ccc) (warp=false)
-{
-    JOINSTRING STRING = "";
-    JOINSTRING NO = n;
-    Repeat ((Variable.Length(string) - n))
-    {
-        JOINSTRING NO += 1;
-        If ((ccc == "") Or (Operator.LetterOf(string, JOINSTRING NO) == ccc))
-        {
-            JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(string, JOINSTRING NO));
-        }
-    }
-}
-
 Define Megakey (warp=false)
 {
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\shiftkey")])
@@ -949,8 +935,6 @@ If ("::" == oldnotepadir)
 Else
 {
 }
-
-notepaddir = 0;
 
 
 //----- Costumes ------------------------------------------------------------------------------------------------------
