@@ -479,6 +479,21 @@ WhenBroadcastReceived(Domemory.exe)
 
 WhenBroadcastReceived(Domemory.exe)
 {
+    Forever
+    {
+        If (cursor location > (Variable.Length(TextEdit) + 1))
+        {
+            cursor location += -1;
+        }
+        If (cursor location == 0)
+        {
+            cursor location += 1;
+        }
+    }
+}
+
+WhenBroadcastReceived(Domemory.exe)
+{
     List.DeleteAll(Keys);
     List.Show(Right Click: Import/Export data ---);
     Pen.SetPenColorToColor(#d1d1d1);
@@ -687,21 +702,6 @@ WhenBroadcastReceived(Domemory.exe)
     }
 }
 
-WhenBroadcastReceived(Domemory.exe)
-{
-    Forever
-    {
-        If (cursor location > (Variable.Length(TextEdit) + 1))
-        {
-            cursor location += -1;
-        }
-        If (cursor location == 0)
-        {
-            cursor location += 1;
-        }
-    }
-}
-
 WhenBroadcastReceived(PASTE)
 {
     If (domemory.exe == 1)
@@ -904,7 +904,7 @@ Define Learn (warp=false)
         {
             EDITMODE = 6;
             SECONDBAR = TextEdit;
-            If ((Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspace")]) Or Sensing.KeyPressed(backspace)) And (Variable.Length(TextEdit) > Variable.Length("")))
+            If (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]) And (Variable.Length(TextEdit) > Variable.Length("")))
             {
                 Call Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("");
                 If (EDITMODE == 1)
