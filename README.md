@@ -116,5 +116,6 @@ Again, **NOTE THAT** Domemory save data is **separate**.  It was originally a se
 1.4.12: Better partial path support for using the `set` command, launching notepad, paint, and custom programs; fixed `cd` command not working at places other than `C:\`
 1.4.13: Fixed some string parsing issues
 1.4.14: Fixed one stray `c:\registry\backspace` when the correct one is `c:\registry\backspacekey`
+1.4.15: Use the linux tty1 intro
 #### Have fun with `iush`, and I hope it can cure your terminal *terminal* anxiety (if you had it)! as much as it cured my boredom when making it! : )
 

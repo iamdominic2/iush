@@ -29,10 +29,12 @@ WhenGreenFlagClicked()
     Repeat (2)
     {
         dd2 = 0;
-        Call Megakey;
         Call Render("")("s");
         TextEdit = "";
     }
+    List.Add(cm, "iush Version 1.4.15 (Interactive User Shell Environment Prerelease)");
+    List.Add(cm, "Kernel 1.4.15-400 on fbcon (tty1)");
+    List.Add(cm, "");
     Repeat (10)
     {
         Forever
@@ -1866,15 +1868,6 @@ Define Typer color(string n) (warp=true)
 Call Real_full_dirfind TEXT(TextEdit);
 
 black;
-
-Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
-Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
-
-Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
-Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
-
-Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
-Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
 
 Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
 Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
