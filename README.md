@@ -102,20 +102,20 @@ Again, **NOTE THAT** Domemory save data is **separate**.  It was originally a se
 1.2: New executable program: bsod.exe, added missing help messages<br>
 1.3: A cooler dot matrix font, Fix white Domemory in Learning Mode even if c:\registry\color changes<br>
 1.4: Renamed `write` to `type`, `Home`, `End`, `Del` key support, scrolling with Mouse Wheel, Overwrite mode, Backspace no longer deletes if caret is at first position, universal Copy & Paste, adjust Domemory parameters<br>
-1.4.1: Fixed Scratch `Home`, `End` triggered by other keys due to compatibility issues, Scroll in Notepad without modifier, and Shift+Left/Right to skip across words (to avoid MacOS Command+Left/Right browser issues)
-1.4.2: Fixed a typo in the Domemory shortcut-bar
-1.4.3: Fixed right arrow moves twice in Notepad, cursor now more visible
-1.4.4: Fixed clipboard bugs!
-1.4.5: Fixed notepad scrolling, now a delay to show what is copied, notepad and conhost clicks moves cursor
-1.4.6: Fixed new copying script skipping newline, blank save in Notepad overwriting document, PageUp and PageDown now work in Notepad, cursor length for click increased from 0.2s to 0.5s
-1.4.7: Fixed Overwrite mode overwriting newline and Black Background exists in Paint even if terminal background color is another color
-1.4.8: Notepad saves previous cursor location when moving to the save/load screen
-1.4.9: Fixed copying unwanted newlines at start and end of strings
-1.4.10: Fixed `cd` not working at `C:\`
-1.4.11: `help /a` command for detailed help of all commands
-1.4.12: Better partial path support for using the `set` command, launching notepad, paint, and custom programs; fixed `cd` command not working at places other than `C:\`
-1.4.13: Fixed some string parsing issues
-1.4.14: Fixed one stray `c:\registry\backspace` when the correct one is `c:\registry\backspacekey`
-1.4.15: Use the linux tty1 intro
+1.4.1: Fixed Scratch `Home`, `End` triggered by other keys due to compatibility issues, Scroll in Notepad without modifier, and Shift+Left/Right to skip across words (to avoid MacOS Command+Left/Right browser issues)<br>
+1.4.2: Fixed a typo in the Domemory shortcut-bar<br>
+1.4.3: Fixed right arrow moves twice in Notepad, cursor now more visible<br>
+1.4.4: Fixed clipboard bugs!<br>
+1.4.5: Fixed notepad scrolling, now a delay to show what is copied, notepad and conhost clicks moves cursor<br>
+1.4.6: Fixed new copying script skipping newline, blank save in Notepad overwriting document, PageUp and PageDown now work in Notepad, cursor length for click increased from 0.2s to 0.5s<br>
+1.4.7: Fixed Overwrite mode overwriting newline and Black Background exists in Paint even if terminal background color is another color<br>
+1.4.8: Notepad saves previous cursor location when moving to the save/load screen<br>
+1.4.9: Fixed copying unwanted newlines at start and end of strings<br>
+1.4.10: Fixed `cd` not working at `C:\`<br>
+1.4.11: `help /a` command for detailed help of all commands<br>
+1.4.12: Better partial path support for using the `set` command, launching notepad, paint, and custom programs; fixed `cd` command not working at places other than `C:\`<br>
+1.4.13: Fixed some string parsing issues<br>
+1.4.14: Fixed one stray `c:\registry\backspace` when the correct one is `c:\registry\backspacekey`<br>
+1.4.15: Use the linux tty1 intro<br>
 #### Have fun with `iush`, and I hope it can cure your terminal *terminal* anxiety (if you had it)! as much as it cured my boredom when making it! : )
 
