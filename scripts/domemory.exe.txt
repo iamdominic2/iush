@@ -120,7 +120,7 @@ WhenKeyPressed(e)
         {
             EDITMODE = 1;
             TextEdit = Right Click: Import/Export data ---[((CURITEM * 6) + 1)];
-            cursor location = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 1)]) + 1);
+            cursorlocation = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 1)]) + 1);
         }
     }
 }
@@ -143,8 +143,8 @@ WhenKeyPressed(enter)
                     Sensing.ResetTimer();
                     EDITMODE = 2;
                     TextEdit = Right Click: Import/Export data ---[((CURITEM * 6) + 2)];
-                    JOINSTRING STRING = Right Click: Import/Export data ---[((CURITEM * 6) + 2)];
-                    cursor location = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 2)]) + 1);
+                    JOINSTRINGSTRING = Right Click: Import/Export data ---[((CURITEM * 6) + 2)];
+                    cursorlocation = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 2)]) + 1);
                 }
             }
             Else
@@ -174,7 +174,7 @@ WhenKeyPressed(q)
             EDITMODE = 1;
             EDITQONLY = 1;
             TextEdit = Right Click: Import/Export data ---[((CURITEM * 6) + 1)];
-            cursor location = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 1)]) + 1);
+            cursorlocation = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 1)]) + 1);
         }
         Else
         {
@@ -192,7 +192,7 @@ WhenKeyPressed(a)
             Sensing.ResetTimer();
             EDITMODE = 2;
             TextEdit = Right Click: Import/Export data ---[((CURITEM * 6) + 2)];
-            cursor location = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 2)]) + 1);
+            cursorlocation = (Variable.Length(Right Click: Import/Export data ---[((CURITEM * 6) + 2)]) + 1);
         }
         Else
         {
@@ -206,11 +206,11 @@ WhenKeyPressed(left arrow)
     {
         If ((EDITMODE < 3) Or (EDITMODE == 6))
         {
-            cursor location += -1;
+            cursorlocation += -1;
             Call Ctrl_move(-1);
-            If (cursor location == 0)
+            If (cursorlocation == 0)
             {
-                cursor location += 1;
+                cursorlocation += 1;
             }
         }
     }
@@ -222,11 +222,11 @@ WhenKeyPressed(right arrow)
     {
         If ((EDITMODE < 3) Or (EDITMODE == 6))
         {
-            cursor location += 1;
+            cursorlocation += 1;
             Call Ctrl_move(1);
-            If (cursor location > (Variable.Length(TextEdit) + 1))
+            If (cursorlocation > (Variable.Length(TextEdit) + 1))
             {
-                cursor location += -1;
+                cursorlocation += -1;
             }
         }
     }
@@ -291,7 +291,7 @@ WhenKeyPressed(c)
                 EDITMODE = 1;
                 TextEdit = "";
                 EDITQONLY = 0;
-                cursor location = 1;
+                cursorlocation = 1;
                 List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), "");
                 List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), "");
             }
@@ -313,7 +313,7 @@ WhenKeyPressed(d)
             List.Add(Right Click: Import/Export data ---, 0);
             List.Add(Right Click: Import/Export data ---, 2.5);
             EDITQONLY = 0;
-            cursor location = 1;
+            cursorlocation = 1;
             CURITEM = (List.Length(Right Click: Import/Export data ---) / 6);
         }
     }
@@ -380,7 +380,7 @@ WhenKeyPressed(home)
             }
             Else
             {
-                cursor location = 1;
+                cursorlocation = 1;
             }
         }
     }
@@ -392,9 +392,9 @@ WhenKeyPressed(v)
     {
         If Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\controlkey")])
         {
-            Call INSERT at character(cursor location) string(clipb) oldstring(TextEdit);
+            Call INSERT at character(cursorlocation) string(clipb) oldstring(TextEdit);
             TextEdit = instring;
-            cursor location += Variable.Length(clipb);
+            cursorlocation += Variable.Length(clipb);
         }
     }
 }
@@ -403,7 +403,7 @@ WhenKeyPressed(home)
 {
     If is compiled?
     {
-        cursor location = 1;
+        cursorlocation = 1;
     }
 }
 
@@ -419,7 +419,7 @@ WhenKeyPressed(end)
             }
             Else
             {
-                cursor location = (Variable.Length(TextEdit) + 1);
+                cursorlocation = (Variable.Length(TextEdit) + 1);
             }
         }
     }
@@ -461,13 +461,13 @@ WhenBroadcastReceived(Domemory.exe)
                     lastclick = fcc;
                 }
                 Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
-                bedit = JOINSTRING STRING;
+                bedit = JOINSTRINGSTRING;
                 Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
-                bedit = JOINSTRING STRING;
+                bedit = JOINSTRINGSTRING;
                 Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
                 {
                     Call kill first(1) chars from string(bedit) or at chr("");
-                    bedit = JOINSTRING STRING;
+                    bedit = JOINSTRINGSTRING;
                 }
                 List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\clipboard"), bedit);
             }
@@ -481,13 +481,13 @@ WhenBroadcastReceived(Domemory.exe)
 {
     Forever
     {
-        If (cursor location > (Variable.Length(TextEdit) + 1))
+        If (cursorlocation > (Variable.Length(TextEdit) + 1))
         {
-            cursor location += -1;
+            cursorlocation += -1;
         }
-        If (cursor location == 0)
+        If (cursorlocation == 0)
         {
-            cursor location += 1;
+            cursorlocation += 1;
         }
     }
 }
@@ -504,8 +504,8 @@ WhenBroadcastReceived(Domemory.exe)
     Bold = 0;
     Italics = 0;
     TextEdit = "";
-    cursor location = 1;
-    Command? = 0;
+    cursorlocation = 1;
+    Command = 0;
     LearnMode = 0;
     CURITEM = 1;
     Q-text = "";
@@ -551,22 +551,22 @@ WhenBroadcastReceived(Domemory.exe)
                 }
                 If (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]) Or Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]))
                 {
-                    Call Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("");
+                    Call Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("");
                     If (EDITMODE == 1)
                     {
-                        List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRING STRING);
+                        List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRINGSTRING);
                     }
                     Else
                     {
                         If (EDITMODE == 2)
                         {
-                            List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRING STRING);
+                            List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRINGSTRING);
                         }
                         Else
                         {
                         }
                     }
-                    TextEdit = JOINSTRING STRING;
+                    TextEdit = JOINSTRINGSTRING;
                     Control.Wait(0.06);
                 }
             }
@@ -729,10 +729,10 @@ Define Ctrl_move(string num) (warp=true)
 {
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\shiftkey")])
     {
-        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) == 0))
+        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) == 0))
         {
-            cursor location += num;
-            If (cursor location == 1)
+            cursorlocation += num;
+            If (cursorlocation == 1)
             {
                 Stop(this script);
             }
@@ -810,33 +810,33 @@ Define INSERT at character(string chr) string(string NEW) oldstring(string OLD) 
 
 Define Joinstring B(string nw) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat ((Variable.Length(TextEdit) - 1))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(TextEdit, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(TextEdit, JOINSTRINGNO));
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
 }
 
 Define Joinstring text(string st) Location(string ct) Increment(string inc) new(string nw) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat (ct)
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
-    JOINSTRING NO += inc;
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
+    JOINSTRINGNO += inc;
     Repeat (((Variable.Length(st) - ct) - inc))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
-    cursor location += (0 - (inc + back));
+    cursorlocation += (0 - (inc + back));
 }
 
 Define Key(string s) (warp=false)
@@ -854,30 +854,30 @@ Define Key(string s) (warp=false)
                 Sensing.ResetTimer();
                 If (s == "enter")
                 {
-                    Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment("") new("☙");
+                    Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment("") new("☙");
                 }
                 Else
                 {
-                    If (((INSMODE == 1) And (cursor location < Variable.Length(TextEdit))) And (Not ((Operator.LetterOf(TextEdit, cursor location) == "☙"))))
+                    If (((INSMODE == 1) And (cursorlocation < Variable.Length(TextEdit))) And (Not ((Operator.LetterOf(TextEdit, cursorlocation) == "☙"))))
                     {
-                        Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new(s);
-                        cursor location += 1;
+                        Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new(s);
+                        cursorlocation += 1;
                     }
                     Else
                     {
-                        If (cursor location == Variable.Length(TextEdit))
+                        If (cursorlocation == Variable.Length(TextEdit))
                         {
                             Call Joinstring B(s);
                         }
                         Else
                         {
-                            Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment("") new(s);
+                            Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment("") new(s);
                         }
                     }
                 }
                 List.Add(Keys, s);
-                cursor location += 1;
-                TextEdit = JOINSTRING STRING;
+                cursorlocation += 1;
+                TextEdit = JOINSTRINGSTRING;
                 Call Typer color;
             }
         }
@@ -895,37 +895,37 @@ Define Learn (warp=false)
     {
         LearnMode = 1;
         CURITEM = Dueness[1];
-        STATUS BAR = "[REVIEW] Press ❤️to show answer";
+        STATUSBAR = "[REVIEW] Press ❤️to show answer";
         hideANS = 1;
         Call TyperB;
         TextEdit = "";
-        cursor location = Variable.Length("");
+        cursorlocation = Variable.Length("");
         Repeat Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])
         {
             EDITMODE = 6;
             SECONDBAR = TextEdit;
             If (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]) And (Variable.Length(TextEdit) > Variable.Length("")))
             {
-                Call Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("");
+                Call Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("");
                 If (EDITMODE == 1)
                 {
-                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRING STRING);
+                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRINGSTRING);
                 }
                 Else
                 {
                     If (EDITMODE == 2)
                     {
-                        List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRING STRING);
+                        List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRINGSTRING);
                     }
                     Else
                     {
                     }
                 }
-                TextEdit = JOINSTRING STRING;
+                TextEdit = JOINSTRINGSTRING;
             }
         }
         Wait Until (Not (Sensing.KeyPressed(enter)));
-        STATUS BAR = "[REVIEW] Rate answer quality 1=Fail 2=Hard 3⩢=Good 4=Easy";
+        STATUSBAR = "[REVIEW] Rate answer quality 1=Fail 2=Hard 3⩢=Good 4=Easy";
         EDITMODE = 13;
         SECONDBAR = TextEdit;
         Call Render;
@@ -960,7 +960,7 @@ Define Learn (warp=false)
             }
             Else
             {
-                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 3), ((floor((Operator.Random(90.01 , 110) * ((Operator.Round((((Right Click: Import/Export data ---[((CURITEM * 6) + 3)] + (Sensing.DaysSince2000() - Right Click: Import/Export data ---[((CURITEM * 6) + 4)])) * (((OF MATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + ((Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10) + 1))] - OF MATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + (Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10))]) * ((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] - (floor((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3)) * 0.3)) / 0.3)) + OF MATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + (Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10))])) * 100)) / 100) + ((Right Click: Import/Export data ---[((CURITEM * 6) + 3)] == 0) * (Sensing.DaysSince2000() - (Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 1)))))) * 1) / 100));
+                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 3), ((floor((Operator.Random(90.01 , 110) * ((Operator.Round((((Right Click: Import/Export data ---[((CURITEM * 6) + 3)] + (Sensing.DaysSince2000() - Right Click: Import/Export data ---[((CURITEM * 6) + 4)])) * (((OFMATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + ((Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10) + 1))] - OFMATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + (Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10))]) * ((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] - (floor((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3)) * 0.3)) / 0.3)) + OFMATRIX[(floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 6)] / 0.3) - 4)) + (Right Click: Import/Export data ---[((CURITEM * 6) + 5)] * 10))])) * 100)) / 100) + ((Right Click: Import/Export data ---[((CURITEM * 6) + 3)] == 0) * (Sensing.DaysSince2000() - (Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 1)))))) * 1) / 100));
             }
             If (Right Click: Import/Export data ---[((CURITEM * 6) + 5)] == 0)
             {
@@ -1112,43 +1112,43 @@ Define Megakey (warp=false)
         Call Key(0);
         If (Sensing.KeyPressed(delete) And is compiled?)
         {
-            Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new("");
+            Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new("");
             If (EDITMODE == 1)
             {
-                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRING STRING);
+                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRINGSTRING);
             }
             Else
             {
                 If (EDITMODE == 2)
                 {
-                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRING STRING);
+                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRINGSTRING);
                 }
                 Else
                 {
                 }
             }
-            cursor location += 1;
-            TextEdit = JOINSTRING STRING;
+            cursorlocation += 1;
+            TextEdit = JOINSTRINGSTRING;
             Control.Wait(0.1);
         }
-        If (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]) And (cursor location > 1))
+        If (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\backspacekey")]) And (cursorlocation > 1))
         {
-            Call Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("");
+            Call Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("");
             If (EDITMODE == 1)
             {
-                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRING STRING);
+                List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 1), JOINSTRINGSTRING);
             }
             Else
             {
                 If (EDITMODE == 2)
                 {
-                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRING STRING);
+                    List.ReplaceItem(Right Click: Import/Export data ---, ((CURITEM * 6) + 2), JOINSTRINGSTRING);
                 }
                 Else
                 {
                 }
             }
-            TextEdit = JOINSTRING STRING;
+            TextEdit = JOINSTRINGSTRING;
             Control.Wait(0.1);
         }
     }
@@ -1200,32 +1200,32 @@ Define statusbar (warp=false)
 {
     If (LearnMode == 1)
     {
-        STATUS BAR = Operator.Join("[REVIEW] ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+        STATUSBAR = Operator.Join("[REVIEW] ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
     }
     Else
     {
         If Sensing.MouseDown()
         {
-            STATUS BAR = Operator.Join("[SELECT]    ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+            STATUSBAR = Operator.Join("[SELECT]    ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
         }
         Else
         {
             If (Right Click: Import/Export data ---[((CURITEM * 6) + 6)] == 0)
             {
-                STATUS BAR = Operator.Join("[DELETED]   ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+                STATUSBAR = Operator.Join("[DELETED]   ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
             }
             Else
             {
-                STATUS BAR = Operator.Join("[PRESENT]   ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+                STATUSBAR = Operator.Join("[PRESENT]   ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
                 If (EDITMODE > 0)
                 {
                     If (INSMODE > 0)
                     {
-                        STATUS BAR = Operator.Join("[OVERWRITE] ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+                        STATUSBAR = Operator.Join("[OVERWRITE] ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
                     }
                     Else
                     {
-                        STATUS BAR = Operator.Join("[INSERT]    ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] + 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
+                        STATUSBAR = Operator.Join("[INSERT]    ", Operator.Join(Operator.Join("Day=", (floor(((Sensing.DaysSince2000() - Right Click: Import/Export data ---[1]) * 100)) / 100)), Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("  ID=", CURITEM), "  Int="), Right Click: Import/Export data ---[((CURITEM * 6) + 3)]), "  Due="), Operator.Join(Operator.Join(Operator.Join((floor(((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] - Right Click: Import/Export data ---[1]) * 100)) / 100), " ("), (floor((100 * ((Right Click: Import/Export data ---[((CURITEM * 6) + 4)] + 0) - Sensing.DaysSince2000()))) / -100)), "")), Operator.Join(Operator.Join(Operator.Join(Operator.Join(")  Streak=", Right Click: Import/Export data ---[((CURITEM * 6) + 5)]), "  AF="), Right Click: Import/Export data ---[((CURITEM * 6) + 6)]), " "))));
                     }
                 }
                 Else
@@ -1307,13 +1307,13 @@ Define Text(string text) italics(string italics) bold(string bold) cursor(string
             {
                 If (Operator.LetterOf(text, Count) == "Α")
                 {
-                    Q-text start = Count;
+                    Q-textstart = Count;
                 }
                 Else
                 {
                     If (Operator.LetterOf(text, Count) == "Δ")
                     {
-                        A-text start = Count;
+                        A-textstart = Count;
                     }
                     Else
                     {
@@ -1450,7 +1450,7 @@ Define TyperB (warp=true)
     Pen.Clear();
     Pen.SetPenColorToColor(Operator.Join("0x", Data[List.IndexOf(Name, "c:\registry\color")]));
     Motion.GoToXY(-235, 155);
-    Call Text(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Finaltext, "Α"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 1)], " ")), "█Η------------------------------------------------------------------------------Δ"), Operator.Join("", " █Κ------------------------------------------------------------------------------█ ")), Operator.Join(STATUS BAR, " ")), Operator.Join("█ ", Operator.Join(SECONDBAR, " ")))) italics("") bold("") cursor((((EDITMODE == 1) * (Q-text start + cursor location)) + ((EDITMODE == 2) * (A-text start + cursor location))));
+    Call Text(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Finaltext, "Α"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 1)], " ")), "█Η------------------------------------------------------------------------------Δ"), Operator.Join("", " █Κ------------------------------------------------------------------------------█ ")), Operator.Join(STATUSBAR, " ")), Operator.Join("█ ", Operator.Join(SECONDBAR, " ")))) italics("") bold("") cursor((((EDITMODE == 1) * (Q-textstart + cursorlocation)) + ((EDITMODE == 2) * (A-textstart + cursorlocation))));
     Counting = 0;
     Repeat ((Variable.Length(Operator.Join(Finaltext, "")) + 2))
     {
@@ -1467,7 +1467,7 @@ Define Typer color (warp=true)
     {
         Counting += 1;
     }
-    Call Text(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Finaltext, "Α"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 1)], " ")), "█Η------------------------------------------------------------------------------Δ"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 2)], " █Κ------------------------------------------------------------------------------█ ")), Operator.Join(STATUS BAR, " ")), Operator.Join("█ ", Operator.Join(SECONDBAR, " ")))) italics("") bold("") cursor((((EDITMODE == 1) * (Q-text start + cursor location)) + ((EDITMODE == 2) * (A-text start + cursor location))));
+    Call Text(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join(Finaltext, "Α"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 1)], " ")), "█Η------------------------------------------------------------------------------Δ"), Operator.Join(Right Click: Import/Export data ---[((CURITEM * 6) + 2)], " █Κ------------------------------------------------------------------------------█ ")), Operator.Join(STATUSBAR, " ")), Operator.Join("█ ", Operator.Join(SECONDBAR, " ")))) italics("") bold("") cursor((((EDITMODE == 1) * (Q-textstart + cursorlocation)) + ((EDITMODE == 2) * (A-textstart + cursorlocation))));
 }
 
 
@@ -1522,13 +1522,13 @@ If (Sensing.Timer() > 0.05)
         lastclick = fcc;
     }
     Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
-    bedit = JOINSTRING STRING;
+    bedit = JOINSTRINGSTRING;
     Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
-    bedit = JOINSTRING STRING;
+    bedit = JOINSTRINGSTRING;
     Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
     {
         Call kill first(1) chars from string(bedit) or at chr("");
-        bedit = JOINSTRING STRING;
+        bedit = JOINSTRINGSTRING;
     }
     List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\clipboard"), bedit);
 }

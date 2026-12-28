@@ -13,12 +13,12 @@ WhenGreenFlagClicked()
     List.DeleteAll(recents);
     domemory.exe = 0;
     TextEdit = "";
-    cursor location = 1;
-    Command? = 0;
+    cursorlocation = 1;
+    Command = 0;
     LearnMode = 0;
     CURITEM = 1;
     Q-text = "";
-    JOINSTRING STRING = "";
+    JOINSTRINGSTRING = "";
     A-text = "";
     hideANS = 0;
     firstclick = "";
@@ -32,8 +32,8 @@ WhenGreenFlagClicked()
         Call Render("")("s");
         TextEdit = "";
     }
-    List.Add(cm, "iush Version 1.4.15 (Interactive User Shell Environment Prerelease)");
-    List.Add(cm, "Kernel 1.4.15-400 on fbcon (tty1)");
+    List.Add(cm, "iush Version 1.4.16 (Interactive User Shell Environment Prerelease)");
+    List.Add(cm, "Kernel 1.4.16-400 on fbcon (tty1)");
     List.Add(cm, "");
     Repeat (10)
     {
@@ -53,13 +53,13 @@ WhenGreenFlagClicked()
                         lastclick = fcc;
                     }
                     Call kill first((firstclick - 1)) chars from string(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) or at chr("");
-                    bedit = JOINSTRING STRING;
+                    bedit = JOINSTRINGSTRING;
                     Call first(((lastclick - firstclick) + 1)) chars from string(bedit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
-                    bedit = JOINSTRING STRING;
+                    bedit = JOINSTRINGSTRING;
                     Repeat Until (Not ((Operator.LetterOf(bedit, 1) == "☙")))
                     {
                         Call kill first(1) chars from string(bedit) or at chr("");
-                        bedit = JOINSTRING STRING;
+                        bedit = JOINSTRINGSTRING;
                     }
                 }
                 firstclick = "";
@@ -103,11 +103,11 @@ WhenKeyPressed(left arrow)
     {
         If ((EDITMODE < 3) Or (EDITMODE == 6))
         {
-            cursor location += -1;
+            cursorlocation += -1;
             Call Ctrl_move(-1);
-            If (cursor location == 0)
+            If (cursorlocation == 0)
             {
-                cursor location += 1;
+                cursorlocation += 1;
                 Stop(this script);
             }
         }
@@ -121,11 +121,11 @@ WhenKeyPressed(right arrow)
     {
         If ((EDITMODE < 3) Or (EDITMODE == 6))
         {
-            cursor location += 1;
+            cursorlocation += 1;
             Call Ctrl_move(1);
-            If (cursor location > (Variable.Length(TextEdit) + 1))
+            If (cursorlocation > (Variable.Length(TextEdit) + 1))
             {
-                cursor location += -1;
+                cursorlocation += -1;
             }
         }
     }
@@ -186,7 +186,7 @@ WhenKeyPressed(down arrow)
             {
                 rec += 1;
                 TextEdit = recents[rec];
-                cursor location = (Variable.Length(TextEdit) + 1);
+                cursorlocation = (Variable.Length(TextEdit) + 1);
             }
         }
     }
@@ -198,7 +198,7 @@ WhenKeyPressed(a)
     {
         If (domemory.exe == 0)
         {
-            cursor location = 1;
+            cursorlocation = 1;
             Wait Until (Not (Sensing.KeyPressed(a)));
         }
     }
@@ -219,7 +219,7 @@ WhenKeyPressed(up arrow)
             {
                 rec += -1;
                 TextEdit = recents[rec];
-                cursor location = (Variable.Length(TextEdit) + 1);
+                cursorlocation = (Variable.Length(TextEdit) + 1);
             }
         }
     }
@@ -232,9 +232,9 @@ WhenBroadcastReceived(PASTE)
 {
     If (domemory.exe == 0)
     {
-        Call INSERT at character(cursor location) string(Data[List.IndexOf(Name, "C:\registry\clipboard")]) oldstring(TextEdit);
+        Call INSERT at character(cursorlocation) string(Data[List.IndexOf(Name, "C:\registry\clipboard")]) oldstring(TextEdit);
         TextEdit = instring;
-        cursor location += Variable.Length(Data[List.IndexOf(Name, "C:\registry\clipboard")]);
+        cursorlocation += Variable.Length(Data[List.IndexOf(Name, "C:\registry\clipboard")]);
     }
 }
 
@@ -261,14 +261,29 @@ Define attempt cd(string number or text) dry(string d) er(string r) (warp=false)
     }
 }
 
+Define Countbackslashes(string n) (warp=true)
+{
+    bs1 = 0;
+    bs2 = 0;
+    Repeat (333)
+    {
+        bs1 += 1;
+        If (Operator.LetterOf(n, bs1) == "\")
+        {
+            bs2 += 1;
+            bslast = bs1;
+        }
+    }
+}
+
 Define Ctrl_move(string num) (warp=true)
 {
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\shiftkey")])
     {
-        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) == 0))
+        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) == 0))
         {
-            cursor location += num;
-            If (cursor location == 1)
+            cursorlocation += num;
+            If (cursorlocation == 1)
             {
                 Stop(this script);
             }
@@ -288,11 +303,11 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
             Repeat Until (Not ((Operator.LetterOf(org, 1) == " ")))
             {
                 Call kill first(1) chars from string(org) or at chr("");
-                org = JOINSTRING STRING;
+                org = JOINSTRINGSTRING;
             }
-            exenow = JOINSTRING STRING;
+            exenow = JOINSTRINGSTRING;
             Call first(999) chars from string(org) terminateelse("");
-            orgmode = JOINSTRING STRING;
+            orgmode = JOINSTRINGSTRING;
             nextexe = "";
             If (50 == 50)
             {
@@ -313,20 +328,20 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                 {
                     Call first((andfinder - 0)) chars from string(cmd) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼");
                 }
-                exenow = JOINSTRING STRING;
+                exenow = JOINSTRINGSTRING;
                 Call kill first(andfinder) chars from string(cmd) or at chr("");
-                nextexe = JOINSTRING STRING;
+                nextexe = JOINSTRINGSTRING;
             }
             If Operator.Contains(cmd, "#LITERAL&")
             {
                 Call first((Variable.Length(cmd) - 9)) chars from string(cmd) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼");
-                exenow = JOINSTRING STRING;
+                exenow = JOINSTRINGSTRING;
             }
-            JOINSTRING STRING = orgmode;
+            JOINSTRINGSTRING = orgmode;
             Call first(999) chars from string(orgmode) terminateelse("&");
             TextEdit = exenow;
         }
-        JOINSTRING STRING = orgmode;
+        JOINSTRINGSTRING = orgmode;
         exenow = TextEdit;
         If (ac == "c:")
         {
@@ -370,7 +385,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                             }
                             Else
                             {
-                                If (JOINSTRING STRING == "cls")
+                                If ((JOINSTRINGSTRING == "cls") Or (JOINSTRINGSTRING == "clear"))
                                 {
                                     List.DeleteAll(cm);
                                 }
@@ -439,37 +454,45 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                         }
                                         Else
                                         {
-                                            If (JOINSTRING STRING == "pwd")
+                                            If ((JOINSTRINGSTRING == "pwd") Or (JOINSTRINGSTRING == "."))
                                             {
                                                 List.Add(cm, Data[List.IndexOf(Name, "C:\registry\workingdirectory")]);
                                             }
                                             Else
                                             {
-                                                If (JOINSTRING STRING == "echo")
+                                                If (JOINSTRINGSTRING == "echo")
                                                 {
                                                     Call kill first(5) chars from string(TextEdit) or at chr("");
-                                                    TextEdit = JOINSTRING STRING;
+                                                    TextEdit = JOINSTRINGSTRING;
                                                     Call first(999) chars from string(TextEdit) terminateelse("%%");
                                                     Looks.Say("");
                                                     Control.Wait(0);
-                                                    List.Add(cm, JOINSTRING STRING);
+                                                    List.Add(cm, JOINSTRINGSTRING);
                                                 }
                                                 Else
                                                 {
-                                                    If (JOINSTRING STRING == "easteregg")
+                                                    If (JOINSTRINGSTRING == "easteregg")
                                                     {
                                                         List.Add(cm, "GOD HAS NOT BEEN PROVEN TO EXIST, NEITHER HAS JESUS BEEN PROVEN TO EXIST, SO  NEITHER HAS EASTER BEEN PROVEN TO EXIST");
                                                     }
                                                     Else
                                                     {
-                                                        If (JOINSTRING STRING == "dir")
+                                                        If ((JOINSTRINGSTRING == "dir") Or (JOINSTRINGSTRING == "ls"))
                                                         {
-                                                            Call kill first(4) chars from string(TextEdit) or at chr("");
-                                                            Call ls("") rd("") cnt("") s("");
+                                                            Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                            If ((Operator.LetterOf(JOINSTRINGSTRING, 1) == "/") And (Operator.LetterOf(JOINSTRINGSTRING, 2) == "s"))
+                                                            {
+                                                                Call kill first(2) chars from string(TextEdit) or at chr("");
+                                                                Call ls("") rd("") cnt("") s("") allsubdir(1);
+                                                            }
+                                                            Else
+                                                            {
+                                                                Call ls("") rd("") cnt("") s("") allsubdir("");
+                                                            }
                                                         }
                                                         Else
                                                         {
-                                                            If (JOINSTRING STRING == "exit")
+                                                            If (JOINSTRINGSTRING == "exit")
                                                             {
                                                                 TextEdit = "";
                                                                 Call Render("")("");
@@ -477,42 +500,61 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                             }
                                                             Else
                                                             {
-                                                                If (JOINSTRING STRING == "cd")
+                                                                If ((((JOINSTRINGSTRING == "cd") Or (JOINSTRINGSTRING == "chdir")) Or (JOINSTRINGSTRING == "..")) Or ((JOINSTRINGSTRING == "cd..") Or (JOINSTRINGSTRING == "chdir..")))
                                                                 {
-                                                                    Call kill first(3) chars from string(TextEdit) or at chr("");
-                                                                    olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
-                                                                    If (Not ((JOINSTRING STRING == "")))
+                                                                    If ((JOINSTRINGSTRING == "cd..") Or (JOINSTRINGSTRING == "chdir.."))
                                                                     {
-                                                                        If 
+                                                                        Call kill first((Variable.Length(JOINSTRINGSTRING) - 1)) chars from string(TextEdit) or at chr("");
+                                                                    }
+                                                                    Else
+                                                                    {
+                                                                        Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                    }
+                                                                    olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
+                                                                    If (Not ((JOINSTRINGSTRING == "")))
+                                                                    {
+                                                                        If (Not ((JOINSTRINGSTRING == "..")))
                                                                         {
-                                                                            Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ""), JOINSTRING STRING)) dry("") er(1);
-                                                                        }
-                                                                        Else
-                                                                        {
-                                                                            If Operator.Contains(TextEdit, ":")
+                                                                            If 
                                                                             {
-                                                                                Call attempt cd(JOINSTRING STRING) dry("") er("");
+                                                                                Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ""), JOINSTRINGSTRING)) dry("") er(1);
                                                                             }
                                                                             Else
                                                                             {
-                                                                                If (Operator.LetterOf(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], Variable.Length(Data[List.IndexOf(Name, "C:\registry\workingdirectory")])) == "\")
+                                                                                If Operator.Contains(TextEdit, ":")
                                                                                 {
-                                                                                    Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ""), JOINSTRING STRING)) dry("") er(1);
+                                                                                    Call attempt cd(JOINSTRINGSTRING) dry("") er(1);
                                                                                 }
                                                                                 Else
                                                                                 {
-                                                                                    Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], "\"), JOINSTRING STRING)) dry("") er(1);
+                                                                                    If (Operator.LetterOf(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], Variable.Length(Data[List.IndexOf(Name, "C:\registry\workingdirectory")])) == "\")
+                                                                                    {
+                                                                                        Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ""), JOINSTRINGSTRING)) dry("") er(1);
+                                                                                    }
+                                                                                    Else
+                                                                                    {
+                                                                                        Call attempt cd(Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], "\"), JOINSTRINGSTRING)) dry("") er(1);
+                                                                                    }
+                                                                                }
+                                                                                If (Data[List.IndexOf(Name, "C:\registry\workingdirectory")] == "c:")
+                                                                                {
+                                                                                    List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\workingdirectory"), "c:\");
+                                                                                }
+                                                                                If (Data[List.IndexOf(Name, "C:\registry\workingdirectory")] == "c:\\")
+                                                                                {
+                                                                                    List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\workingdirectory"), "c:\");
                                                                                 }
                                                                             }
-                                                                            If (Data[List.IndexOf(Name, "C:\registry\workingdirectory")] == "c:")
-                                                                            {
-                                                                                List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\workingdirectory"), "c:\");
-                                                                            }
-                                                                            If (Data[List.IndexOf(Name, "C:\registry\workingdirectory")] == "c:\\")
-                                                                            {
-                                                                                List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\workingdirectory"), "c:\");
-                                                                            }
                                                                         }
+                                                                        Else
+                                                                        {
+                                                                            Call Countbackslashes(Data[List.IndexOf(Name, "C:\registry\workingdirectory")]);
+                                                                            Call first((bslast - 1)) chars from string(Data[List.IndexOf(Name, "C:\registry\workingdirectory")]) terminateelse("");
+                                                                            Call attempt cd(JOINSTRINGSTRING) dry("") er(1);
+                                                                        }
+                                                                    }
+                                                                    Else
+                                                                    {
                                                                     }
                                                                     If (Not ((Data[List.IndexOf(Name, Data[List.IndexOf(Name, "C:\registry\workingdirectory")])] == "iush: is a directory")))
                                                                     {
@@ -525,12 +567,12 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                 }
                                                                 Else
                                                                 {
-                                                                    If (JOINSTRING STRING == "color")
+                                                                    If ((JOINSTRINGSTRING == "color") Or (JOINSTRINGSTRING == "colour"))
                                                                     {
-                                                                        Call kill first(6) chars from string(TextEdit) or at chr("");
-                                                                        If (Variable.Length(JOINSTRING STRING) == 6)
+                                                                        Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                        If (Variable.Length(JOINSTRINGSTRING) == 6)
                                                                         {
-                                                                            List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\color"), JOINSTRING STRING);
+                                                                            List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\color"), JOINSTRINGSTRING);
                                                                         }
                                                                         Else
                                                                         {
@@ -539,25 +581,25 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                     }
                                                                     Else
                                                                     {
-                                                                        If (JOINSTRING STRING == "c:")
+                                                                        If (JOINSTRINGSTRING == "c:")
                                                                         {
                                                                             List.ReplaceItem(Data, List.IndexOf(Name, "C:\registry\workingdirectory"), "c:\");
                                                                         }
                                                                         Else
                                                                         {
-                                                                            If (JOINSTRING STRING == "iush")
+                                                                            If (JOINSTRINGSTRING == "iush")
                                                                             {
                                                                             }
                                                                             Else
                                                                             {
-                                                                                If (JOINSTRING STRING == "md")
+                                                                                If ((JOINSTRINGSTRING == "md") Or (JOINSTRINGSTRING == "mkdir"))
                                                                                 {
-                                                                                    Call kill first(3) chars from string(TextEdit) or at chr("");
-                                                                                    TextEdit = JOINSTRING STRING;
+                                                                                    Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                    TextEdit = JOINSTRINGSTRING;
                                                                                     If (Operator.LetterOf(TextEdit, Variable.Length(TextEdit)) == "\")
                                                                                     {
                                                                                         Call first((Variable.Length(TextEdit) - 1)) chars from string(TextEdit) terminateelse("⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼⍼");
-                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                     }
                                                                                     Call MDONctsletter("\") from(TextEdit) md("\");
                                                                                     jssb = TextEdit;
@@ -591,41 +633,41 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                 }
                                                                                 Else
                                                                                 {
-                                                                                    If (JOINSTRING STRING == "set")
+                                                                                    If (JOINSTRINGSTRING == "set")
                                                                                     {
                                                                                         Call kill first(4) chars from string(TextEdit) or at chr("");
-                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                         aa = TextEdit;
                                                                                         Call first(9999) chars from string(TextEdit) terminateelse("");
-                                                                                        aaa = (Variable.Length(JOINSTRING STRING) + 1);
-                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                        aaa = (Variable.Length(JOINSTRINGSTRING) + 1);
+                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                         Call Real_full_dirfind TEXT(TextEdit);
                                                                                         If List.ContainsItem(Name, actPATH)
                                                                                         {
                                                                                             Call kill first(aaa) chars from string(aa) or at chr("");
-                                                                                            List.ReplaceItem(Data, List.IndexOf(Name, actPATH), JOINSTRING STRING);
+                                                                                            List.ReplaceItem(Data, List.IndexOf(Name, actPATH), JOINSTRINGSTRING);
                                                                                         }
                                                                                         Else
                                                                                         {
                                                                                             List.Add(Name, actPATH);
                                                                                             Call kill first(aaa) chars from string(aa) or at chr("");
-                                                                                            List.Add(Data, JOINSTRING STRING);
+                                                                                            List.Add(Data, JOINSTRINGSTRING);
                                                                                         }
                                                                                     }
                                                                                     Else
                                                                                     {
-                                                                                        If (JOINSTRING STRING == "find")
+                                                                                        If (JOINSTRINGSTRING == "find")
                                                                                         {
                                                                                             Call kill first(5) chars from string(TextEdit) or at chr("");
-                                                                                            TextEdit = JOINSTRING STRING;
-                                                                                            Call ls("") rd("") cnt("find") s("");
+                                                                                            TextEdit = JOINSTRINGSTRING;
+                                                                                            Call ls("") rd("") cnt("find") s("") allsubdir("");
                                                                                         }
                                                                                         Else
                                                                                         {
-                                                                                            If (((Operator.LetterOf(TextEdit, 1) == "r") And (Operator.LetterOf(TextEdit, 2) == "d")) And (((Operator.LetterOf(TextEdit, 3) == " ") And (Operator.LetterOf(TextEdit, 4) == "/")) And (Operator.LetterOf(TextEdit, 5) == "s")))
+                                                                                            If ((((Operator.LetterOf(TextEdit, 1) == "r") And (Operator.LetterOf(TextEdit, 2) == "d")) And ((((Operator.LetterOf(TextEdit, 3) == "d") And (Operator.LetterOf(TextEdit, 4) == "i")) And (Operator.LetterOf(TextEdit, 5) == "r")) And (((Operator.LetterOf(TextEdit, 6) == " ") And (Operator.LetterOf(TextEdit, 7) == "/")) And (Operator.LetterOf(TextEdit, 8) == "s")))) Or (((Operator.LetterOf(TextEdit, 1) == "r") And (Operator.LetterOf(TextEdit, 2) == "d")) And (((Operator.LetterOf(TextEdit, 3) == " ") And (Operator.LetterOf(TextEdit, 4) == "/")) And (Operator.LetterOf(TextEdit, 5) == "s"))))
                                                                                             {
-                                                                                                Call kill first(6) chars from string(TextEdit) or at chr("");
-                                                                                                TextEdit = JOINSTRING STRING;
+                                                                                                Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                TextEdit = JOINSTRINGSTRING;
                                                                                                 olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
                                                                                                 Call Real_full_dirfind TEXT(TextEdit);
                                                                                                 TextEdit = actPATH;
@@ -633,17 +675,17 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                 If (aa == 1)
                                                                                                 {
                                                                                                     Call attempt cd(TextEdit) dry("") er("");
-                                                                                                    Call ls(2) rd("rds") cnt("rds") s("");
+                                                                                                    Call ls(2) rd("rds") cnt("rds") s("") allsubdir("");
                                                                                                 }
                                                                                                 Call attempt cd("c:") dry("") er("");
                                                                                                 Call attempt cd(olddir) dry("") er("");
                                                                                             }
                                                                                             Else
                                                                                             {
-                                                                                                If (JOINSTRING STRING == "rd")
+                                                                                                If ((JOINSTRINGSTRING == "rd") Or (JOINSTRINGSTRING == "rmdir"))
                                                                                                 {
-                                                                                                    Call kill first(3) chars from string(TextEdit) or at chr("");
-                                                                                                    TextEdit = JOINSTRING STRING;
+                                                                                                    Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                    TextEdit = JOINSTRINGSTRING;
                                                                                                     olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
                                                                                                     Call Real_full_dirfind TEXT(TextEdit);
                                                                                                     TextEdit = actPATH;
@@ -651,7 +693,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                     If (aa == 1)
                                                                                                     {
                                                                                                         Call attempt cd(TextEdit) dry("") er("");
-                                                                                                        Call ls(2) rd("") cnt("") s("");
+                                                                                                        Call ls(2) rd("") cnt("") s("") allsubdir("");
                                                                                                         If (lsct > 0)
                                                                                                         {
                                                                                                             List.Add(cm, Operator.Join("iush: fatal: ", "non-empty directory"));
@@ -674,14 +716,14 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                 }
                                                                                                 Else
                                                                                                 {
-                                                                                                    If (JOINSTRING STRING == "del")
+                                                                                                    If ((JOINSTRINGSTRING == "del") Or (JOINSTRINGSTRING == "rm"))
                                                                                                     {
-                                                                                                        Call kill first(4) chars from string(TextEdit) or at chr("");
-                                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                                        Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                                         olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
                                                                                                         Call Real_full_dirfind TEXT(TextEdit);
                                                                                                         TextEdit = actPATH;
-                                                                                                        JOINSTRING STRING = TextEdit;
+                                                                                                        JOINSTRINGSTRING = TextEdit;
                                                                                                         If (Operator.LetterOf(TextEdit, Variable.Length(TextEdit)) == "\")
                                                                                                         {
                                                                                                         }
@@ -716,10 +758,10 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                     }
                                                                                                     Else
                                                                                                     {
-                                                                                                        If (JOINSTRING STRING == "type")
+                                                                                                        If ((JOINSTRINGSTRING == "type") Or (JOINSTRINGSTRING == "cat"))
                                                                                                         {
-                                                                                                            Call kill first(5) chars from string(TextEdit) or at chr("");
-                                                                                                            TextEdit = JOINSTRING STRING;
+                                                                                                            Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                            TextEdit = JOINSTRINGSTRING;
                                                                                                             olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
                                                                                                             Call attempt cd(TextEdit) dry(64) er("");
                                                                                                             If (aa == 1)
@@ -736,14 +778,14 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                         }
                                                                                                         Else
                                                                                                         {
-                                                                                                            If (JOINSTRING STRING == "copy")
+                                                                                                            If ((JOINSTRINGSTRING == "copy") Or (JOINSTRINGSTRING == "cp"))
                                                                                                             {
                                                                                                                 ad = TextEdit;
                                                                                                                 aaa = 0;
-                                                                                                                Call kill first(5) chars from string(TextEdit) or at chr("");
-                                                                                                                TextEdit = JOINSTRING STRING;
+                                                                                                                Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                                TextEdit = JOINSTRINGSTRING;
                                                                                                                 Call first(9999) chars from string(TextEdit) terminateelse("");
-                                                                                                                TextEdit = JOINSTRING STRING;
+                                                                                                                TextEdit = JOINSTRINGSTRING;
                                                                                                                 olddir = Data[List.IndexOf(Name, "C:\registry\workingdirectory")];
                                                                                                                 Call Real_full_dirfind TEXT(TextEdit);
                                                                                                                 TextEdit = actPATH;
@@ -759,7 +801,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                         tcp = Data[List.IndexOf(Name, TextEdit)];
                                                                                                                         aaa = 0;
                                                                                                                         Call kill first((Variable.Length(TextEdit) + 6)) chars from string(ad) or at chr("");
-                                                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                                                         Call Real_full_dirfind TEXT(TextEdit);
                                                                                                                         TextEdit = actPATH;
                                                                                                                         If List.ContainsItem(cm, TextEdit)
@@ -783,18 +825,18 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                             }
                                                                                                             Else
                                                                                                             {
-                                                                                                                If (JOINSTRING STRING == "bg")
+                                                                                                                If ((JOINSTRINGSTRING == "bg") Or ((JOINSTRINGSTRING == "bgcolor") Or (JOINSTRINGSTRING == "bg")))
                                                                                                                 {
-                                                                                                                    Call kill first(3) chars from string(TextEdit) or at chr("");
-                                                                                                                    TextEdit = JOINSTRING STRING;
+                                                                                                                    Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                                    TextEdit = JOINSTRINGSTRING;
                                                                                                                     Looks.SwitchBackdropTo(TextEdit);
                                                                                                                 }
                                                                                                                 Else
                                                                                                                 {
-                                                                                                                    If (JOINSTRING STRING == "help")
+                                                                                                                    If (JOINSTRINGSTRING == "help")
                                                                                                                     {
                                                                                                                         Call kill first(5) chars from string(TextEdit) or at chr("");
-                                                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                                                         If List.ContainsItem(Name, Operator.Join("c:\iush\help\", Operator.Join(TextEdit, ".txt")))
                                                                                                                         {
                                                                                                                             List.Add(cm, Data[List.IndexOf(Name, Operator.Join("c:\iush\help\", Operator.Join(TextEdit, ".txt")))]);
@@ -806,7 +848,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                     }
                                                                                                                     Else
                                                                                                                     {
-                                                                                                                        If ((JOINSTRING STRING == "regedit") Or (JOINSTRING STRING == "regedit.exe"))
+                                                                                                                        If ((JOINSTRINGSTRING == "regedit") Or (JOINSTRINGSTRING == "regedit.exe"))
                                                                                                                         {
                                                                                                                             List.Show(Data);
                                                                                                                             List.Show(Name);
@@ -817,7 +859,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                         }
                                                                                                                         Else
                                                                                                                         {
-                                                                                                                            If ((JOINSTRING STRING == "domemory") Or (JOINSTRING STRING == "domemory.exe"))
+                                                                                                                            If ((JOINSTRINGSTRING == "domemory") Or (JOINSTRINGSTRING == "domemory.exe"))
                                                                                                                             {
                                                                                                                                 Stop(other scripts in sprite);
                                                                                                                                 List.Add(cm, "");
@@ -826,11 +868,11 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                             }
                                                                                                                             Else
                                                                                                                             {
-                                                                                                                                If ((JOINSTRING STRING == "paint.exe") Or (JOINSTRING STRING == "paint"))
+                                                                                                                                If ((JOINSTRINGSTRING == "paint.exe") Or (JOINSTRINGSTRING == "paint"))
                                                                                                                                 {
-                                                                                                                                    Call kill first((Variable.Length(JOINSTRING STRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                                                    Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
                                                                                                                                     List.Add(cm, "");
-                                                                                                                                    Call Real_full_dirfind TEXT(JOINSTRING STRING);
+                                                                                                                                    Call Real_full_dirfind TEXT(JOINSTRINGSTRING);
                                                                                                                                     notepaddir = actPATH;
                                                                                                                                     domemory.exe = 3;
                                                                                                                                     Stop(other scripts in sprite);
@@ -839,11 +881,11 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                                 }
                                                                                                                                 Else
                                                                                                                                 {
-                                                                                                                                    If ((JOINSTRING STRING == "notepad.exe") Or (JOINSTRING STRING == "notepad"))
+                                                                                                                                    If ((JOINSTRINGSTRING == "notepad.exe") Or (JOINSTRINGSTRING == "notepad"))
                                                                                                                                     {
-                                                                                                                                        Call kill first((Variable.Length(JOINSTRING STRING) + 1)) chars from string(TextEdit) or at chr("");
+                                                                                                                                        Call kill first((Variable.Length(JOINSTRINGSTRING) + 1)) chars from string(TextEdit) or at chr("");
                                                                                                                                         List.Add(cm, "");
-                                                                                                                                        Call Real_full_dirfind TEXT(JOINSTRING STRING);
+                                                                                                                                        Call Real_full_dirfind TEXT(JOINSTRINGSTRING);
                                                                                                                                         notepaddir = actPATH;
                                                                                                                                         domemory.exe = 2;
                                                                                                                                         Stop(other scripts in sprite);
@@ -852,7 +894,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                                                                                                                                     }
                                                                                                                                     Else
                                                                                                                                     {
-                                                                                                                                        TextEdit = JOINSTRING STRING;
+                                                                                                                                        TextEdit = JOINSTRINGSTRING;
                                                                                                                                         If (((List.ContainsItem(Name, TextEdit) Or List.ContainsItem(Name, Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], TextEdit))) Or List.ContainsItem(Name, Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], Operator.Join("\", TextEdit)))) And (tryex < 3))
                                                                                                                                         {
                                                                                                                                             tryex += 1;
@@ -924,7 +966,7 @@ Define execute(string cmd) skip new(string number or text) SIGINT(string i) (war
                 }
             }
         }
-        Call ls("") rd("") cnt("dup") s("");
+        Call ls("") rd("") cnt("dup") s("") allsubdir("");
         If (nextexe == "")
         {
             Stop(this script);
@@ -1004,33 +1046,33 @@ Define INSERT at character(string chr) string(string NEW) oldstring(string OLD) 
 
 Define Joinstring B(string nw) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat ((Variable.Length(TextEdit) - 1))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(TextEdit, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(TextEdit, JOINSTRINGNO));
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
 }
 
 Define Joinstring text(string st) Location(string ct) Increment(string inc) new(string nw) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat (ct)
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
-    JOINSTRING NO += inc;
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
+    JOINSTRINGNO += inc;
     Repeat (((Variable.Length(st) - ct) - inc))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
-    cursor location += (0 - (inc + back));
+    cursorlocation += (0 - (inc + back));
 }
 
 Define Key(string s) (warp=false)
@@ -1050,31 +1092,31 @@ Define Key(string s) (warp=false)
                     Sensing.ResetTimer();
                     If (s == "enter")
                     {
-                        Call terminal: Joinstring text(TextEdit) Location((cursor location - 1)) Increment("") new("☙") terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
+                        Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment("") new("☙") terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
                     }
                     Else
                     {
-                        If ((INSMODE == 1) And (cursor location < Variable.Length(TextEdit)))
+                        If ((INSMODE == 1) And (cursorlocation < Variable.Length(TextEdit)))
                         {
-                            Call terminal: Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
-                            cursor location += 1;
+                            Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
+                            cursorlocation += 1;
                         }
                         Else
                         {
-                            If (cursor location == Variable.Length(TextEdit))
+                            If (cursorlocation == Variable.Length(TextEdit))
                             {
                                 Call Joinstring B(s);
                             }
                             Else
                             {
-                                Call terminal: Joinstring text(TextEdit) Location((cursor location - 1)) Increment("") new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
+                                Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment("") new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") nope("");
                             }
                         }
                     }
                     Call Typer color("");
                     List.Add(Keys, s);
-                    cursor location += 1;
-                    TextEdit = JOINSTRING STRING;
+                    cursorlocation += 1;
+                    TextEdit = JOINSTRINGSTRING;
                     If (scroll < (List.Length(cm) - 41))
                     {
                         scroll = (List.Length(cm) - 41);
@@ -1083,27 +1125,27 @@ Define Key(string s) (warp=false)
             }
         }
     }
-    If (cursor location > (Variable.Length(TextEdit) + 1))
+    If (cursorlocation > (Variable.Length(TextEdit) + 1))
     {
-        cursor location = (Variable.Length(TextEdit) + 1);
+        cursorlocation = (Variable.Length(TextEdit) + 1);
     }
 }
 
 Define kill first(string n) chars from string(string string) or at chr(string ccc) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = n;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = n;
     Repeat ((Variable.Length(string) - n))
     {
-        JOINSTRING NO += 1;
-        If ((ccc == "") Or (Operator.LetterOf(string, JOINSTRING NO) == ccc))
+        JOINSTRINGNO += 1;
+        If ((ccc == "") Or (Operator.LetterOf(string, JOINSTRINGNO) == ccc))
         {
-            JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(string, JOINSTRING NO));
+            JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(string, JOINSTRINGNO));
         }
     }
 }
 
-Define ls(string skip) rd(string y) cnt(string nn) s(string d) (warp=false)
+Define ls(string skip) rd(string y) cnt(string nn) s(string d) allsubdir(string sss) (warp=false)
 {
     If (Data[List.IndexOf(Name, "C:\registry\workingdirectory")] == "c:\")
     {
@@ -1143,7 +1185,7 @@ Define ls(string skip) rd(string y) cnt(string nn) s(string d) (warp=false)
             {
                 If (Operator.LetterOf(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], Variable.Length(Data[List.IndexOf(Name, "C:\registry\workingdirectory")])) == "\")
                 {
-                    If Operator.Contains(Operator.Join(Operator.Join("ungja!&@Eibvoznobodywillusethistext`~", Name[Count]), ""), Operator.Join(Operator.Join("ungja!&@Eibvoznobodywillusethistext`~", Data[List.IndexOf(Name, "C:\registry\workingdirectory")]), "\"))
+                    If Operator.Contains(Operator.Join(Operator.Join("ungja!&@Eibvoznobodyw🔥🦁illusethistext`~", Name[Count]), ""), Operator.Join(Operator.Join("ungja!&@Eibvoznobodyw🔥🦁illusethistext`~", Data[List.IndexOf(Name, "C:\registry\workingdirectory")]), "\"))
                     {
                         If (Not ((Name[Count] == Data[List.IndexOf(Name, "C:\registry\workingdirectory")])))
                         {
@@ -1163,13 +1205,29 @@ Define ls(string skip) rd(string y) cnt(string nn) s(string d) (warp=false)
                 }
                 Else
                 {
-                    If Operator.Contains(Operator.Join(Operator.Join("ungja!&@Eibvoznobodywillusethistext`~", Name[Count]), "\"), Operator.Join(Operator.Join("ungja!&@Eibvoznobodywillusethistext`~", Data[List.IndexOf(Name, "C:\registry\workingdirectory")]), "\"))
+                    If Operator.Contains(Operator.Join(Operator.Join("ungja!&@Eibvoznobodyw🔥🦁illusethistext`~", Name[Count]), "\"), Operator.Join(Operator.Join("ungja!&@Eibvoznobodyw🔥🦁illusethistext`~", Data[List.IndexOf(Name, "C:\registry\workingdirectory")]), "\"))
                     {
                         If (Not ((Name[Count] == Data[List.IndexOf(Name, "C:\registry\workingdirectory")])))
                         {
                             If (skip < 1)
                             {
-                                List.Add(cm, Name[Count]);
+                                Call Countbackslashes(Data[List.IndexOf(Name, "C:\registry\workingdirectory")]);
+                                bs3 = (bs2 + 1);
+                                Call Countbackslashes(Name[Count]);
+                                If ((bs2 == bs3) Or (sss == 1))
+                                {
+                                    If (Data[Count] == "iush: is a directory")
+                                    {
+                                        If (Not ((Operator.Join(Operator.Join("[", Name[Count]), "]") == "[c:\]")))
+                                        {
+                                            List.Add(cm, Operator.Join(Operator.Join("[", Name[Count]), "]"));
+                                        }
+                                    }
+                                    Else
+                                    {
+                                        List.Add(cm, Name[Count]);
+                                    }
+                                }
                             }
                             lsct += 1;
                             If (y == "rd")
@@ -1238,6 +1296,7 @@ Define MDONctsletter(string letter) from(string string) md(string md) (warp=fals
 
 Define Megakey (warp=false)
 {
+    Call virt_rambuffer;
     nonexistwar = 0;
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\shiftkey")])
     {
@@ -1340,26 +1399,26 @@ Define Megakey (warp=false)
     Call Key("/");
     Call Key("`");
     tryex = 0;
-    If (cursor location > 0)
+    If (cursorlocation > 0)
     {
         Call Key(" ");
     }
-    If (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]) And (cursor location > 1))
+    If (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]) And (cursorlocation > 1))
     {
-        Call terminal: Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("") terminate("") or("") nope("");
+        Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("") terminate("") or("") nope("");
         If Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\shiftkey")])
         {
         }
-        TextEdit = JOINSTRING STRING;
+        TextEdit = JOINSTRINGSTRING;
         Call Render("")("");
         Sensing.ResetTimer();
         Wait Until ((Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]))) Or (Sensing.Timer() > 0.4));
         Repeat Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")])))
         {
-            If (cursor location > 1)
+            If (cursorlocation > 1)
             {
-                Call terminal: Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("") terminate("") or("") nope("");
-                TextEdit = JOINSTRING STRING;
+                Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("") terminate("") or("") nope("");
+                TextEdit = JOINSTRINGSTRING;
                 Call Render("")("");
                 Sensing.ResetTimer();
                 Wait Until ((Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]))) Or (Sensing.Timer() > 0.05));
@@ -1389,7 +1448,7 @@ Define Megakey (warp=false)
     {
         If Sensing.KeyPressed(c)
         {
-            Call INSERT at character(cursor location) string("") oldstring(TextEdit);
+            Call INSERT at character(cursorlocation) string("") oldstring(TextEdit);
             TextEdit = Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ">"), instring);
             List.Add(cm, TextEdit);
             Call execute(TextEdit) skip new("") SIGINT("^C");
@@ -1405,16 +1464,16 @@ Define Megakey (warp=false)
         {
             orgt = TextEdit;
             Call first(Variable.Length(TextEdit)) chars from string(TextEdit) terminateelse("☙");
-            dte = JOINSTRING STRING;
-            dtl = Variable.Length(JOINSTRING STRING);
+            dte = JOINSTRINGSTRING;
+            dtl = Variable.Length(JOINSTRINGSTRING);
             List.Add(cm, Operator.Join(Operator.Join(Data[List.IndexOf(Name, "C:\registry\workingdirectory")], ">"), dte));
             TextEdit = dte;
             Call execute(dte) skip new("") SIGINT("");
             TextEdit = orgt;
             Call kill first((dtl + 1)) chars from string(TextEdit) or at chr("");
-            TextEdit = JOINSTRING STRING;
+            TextEdit = JOINSTRINGSTRING;
         }
-        cursor location = (1 + Variable.Length(TextEdit));
+        cursorlocation = (1 + Variable.Length(TextEdit));
         If (scroll < (List.Length(cm) - 41))
         {
             scroll = (List.Length(cm) - 41);
@@ -1423,20 +1482,20 @@ Define Megakey (warp=false)
     If (Sensing.KeyPressed(delete) And is compiled?)
     {
         Sensing.ResetTimer();
-        Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new("");
-        cursor location += 1;
-        TextEdit = JOINSTRING STRING;
+        Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new("");
+        cursorlocation += 1;
+        TextEdit = JOINSTRINGSTRING;
         Call Render("")("");
         Wait Until ((Not (Sensing.KeyPressed(delete))) Or (Sensing.Timer() > 0.4));
         Repeat Until (Not (Sensing.KeyPressed(delete)))
         {
             Sensing.ResetTimer();
             Call Render("")("");
-            Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new("");
-            cursor location += 1;
-            TextEdit = JOINSTRING STRING;
+            Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new("");
+            cursorlocation += 1;
+            TextEdit = JOINSTRINGSTRING;
             Wait Until ((Not (Sensing.KeyPressed(delete))) Or (Sensing.Timer() > 0.05));
-            If (cursor location > 1)
+            If (cursorlocation > 1)
             {
             }
         }
@@ -1445,13 +1504,13 @@ Define Megakey (warp=false)
 
 Define mvv (warp=true)
 {
-    Repeat Until (Not ((cursor location > (Variable.Length(TextEdit) + 1))))
+    Repeat Until (Not ((cursorlocation > (Variable.Length(TextEdit) + 1))))
     {
-        cursor location += -1;
+        cursorlocation += -1;
     }
-    If (cursor location == 0)
+    If (cursorlocation == 0)
     {
-        cursor location = 1;
+        cursorlocation = 1;
     }
 }
 
@@ -1516,17 +1575,17 @@ Define Render(string d)(string s) (warp=true)
     Motion.GoToXY(-235, -170);
     If Sensing.MouseDown()
     {
-        Call Text(Operator.Join("[SELECT]    iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursor location + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
+        Call Text(Operator.Join("[SELECT]    iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursorlocation + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
     }
     Else
     {
         If (INSMODE == 1)
         {
-            Call Text(Operator.Join("[OVERWRITE] iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursor location + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
+            Call Text(Operator.Join("[OVERWRITE] iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursorlocation + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
         }
         Else
         {
-            Call Text(Operator.Join("[INSERT]    iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursor location + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
+            Call Text(Operator.Join("[INSERT]    iush ", Operator.Join(Operator.Join(Operator.Join(Operator.Join(Operator.Join("@", (cursorlocation + Variable.Length(Data[List.IndexOf(Name, "c:\registry\workingdirectory")]))), Operator.Join(":", List.Length(cm))), Operator.Join(" (", (scroll - List.Length(cm)))), ")"), " "))) italics("") bold("") cursor(n) curspos("") gd("");
         }
         If (List.Length(Name) > List.Length(Data))
         {
@@ -1588,9 +1647,9 @@ Define subrender(string d)(string s) (warp=true)
     {
         Call attempt cd("c:\") dry("") er("");
     }
-    If (cursor location < 1)
+    If (cursorlocation < 1)
     {
-        cursor location = 1;
+        cursorlocation = 1;
     }
     Looks.SwitchCostumeTo(NONE);
     Pen.Clear();
@@ -1600,30 +1659,30 @@ Define subrender(string d)(string s) (warp=true)
 
 Define terminal: Joinstring text(string st) Location(string ct) Increment(string inc) new(string nw) terminate(string end) or(string e2n) nope(string xxxx) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat (ct)
     {
-        JOINSTRING NO += 1;
-        If ((Operator.LetterOf(st, JOINSTRING NO) == end) Or (Operator.LetterOf(st, JOINSTRING NO) == e2n))
+        JOINSTRINGNO += 1;
+        If ((Operator.LetterOf(st, JOINSTRINGNO) == end) Or (Operator.LetterOf(st, JOINSTRINGNO) == e2n))
         {
             Stop(this script);
         }
         Else
         {
-            JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+            JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
         }
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
-    JOINSTRING NO += inc;
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
+    JOINSTRINGNO += inc;
     Repeat (((Variable.Length(st) - ct) - inc))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
     If (Not ((xxxx == 1)))
     {
-        cursor location += (0 - (inc + back));
+        cursorlocation += (0 - (inc + back));
     }
 }
 
@@ -1667,7 +1726,7 @@ Define Text(string text) italics(string italics) bold(string bold) cursor(string
                     {
                         If ((lastclick - Variable.Length(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">")), "")))) > 0)
                         {
-                            cursor location = (lastclick - Variable.Length(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">")), ""))));
+                            cursorlocation = (lastclick - Variable.Length(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">")), ""))));
                         }
                     }
                     Else
@@ -1847,13 +1906,13 @@ Define Typer color(string n) (warp=true)
     }
     If ((Sensing.Timer() % 1) < 0.62)
     {
-        If (cursor location > Variable.Length(TextEdit))
+        If (cursorlocation > Variable.Length(TextEdit))
         {
-            Call Text(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) italics("") bold(50) cursor(n) curspos((cursor location + Variable.Length(Operator.Join(Operator.Join(Q-text, "☙"), Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), ""))))) gd(1);
+            Call Text(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), " "))) italics("") bold(50) cursor(n) curspos((cursorlocation + Variable.Length(Operator.Join(Operator.Join(Q-text, "☙"), Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), ""))))) gd(1);
         }
         Else
         {
-            Call Text(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), ""))) italics("") bold(50) cursor(n) curspos((cursor location + Variable.Length(Operator.Join(Operator.Join(Q-text, "☙"), Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), ""))))) gd(1);
+            Call Text(Operator.Join(Q-text, Operator.Join(Operator.Join("☙", Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), TextEdit)), ""))) italics("") bold(50) cursor(n) curspos((cursorlocation + Variable.Length(Operator.Join(Operator.Join(Q-text, "☙"), Operator.Join(Operator.Join(Data[List.IndexOf(Name, "c:\registry\workingdirectory")], ">"), ""))))) gd(1);
         }
     }
     Else
@@ -1862,20 +1921,161 @@ Define Typer color(string n) (warp=true)
     }
 }
 
+Define virt_rambuffer (warp=true)
+{
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "A-text")), A-text);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "A-textstart")), A-textstart);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "aa")), aa);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "aaa")), aaa);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "ab")), ab);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "ac")), ac);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "act")), act);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "actPATH")), actPATH);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "ad")), ad);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "andfinder")), andfinder);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "arrc")), arrc);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "bedit")), bedit);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "backspace")), backspace);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "BOLD")), Bold);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "CARDID")), CARDID);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cc")), cc);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cccca")), cccca);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cccccc")), cccccc);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "clipb")), clipb);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Command")), Command);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Count")), Count);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "counta")), counta);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Counter")), Counter);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Counting")), Counting);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "ctletterc")), ctletterc);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "CURITEM")), CURITEM);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cursorlocation")), cursorlocation);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cursposb")), cursposb);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cvalue")), cvalue);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dd1")), dd1);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dd2")), dd2);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dd3")), dd3);
+    List.ReplaceItem(Data, List.IndexOf(Name, "c:\bin\ro\var\domemory.exe"), domemory.exe);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Down")), Down);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dte")), dte);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dtl")), dtl);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "EDITMODE")), EDITMODE);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "EDITQONLY")), EDITQONLY);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "emacs")), emacs);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "exenow")), exenow);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "factor_b")), factor_b);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "fcc")), fcc);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Finaltext")), Finaltext);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "firstclick")), firstclick);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Gotodialog")), Gotodialog);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "hideANS")), hideANS);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "INSMODE")), INSMODE);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "instring")), instring);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Italtics")), Italics);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "JOINSTRINGNO")), JOINSTRINGNO);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "JOINSTRINGSTRING")), JOINSTRINGSTRING);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "jssb")), jssb);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "lastclick")), lastclick);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "LearnMode")), LearnMode);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "lettr")), lettr);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "lettr")), lettr);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "lsct")), lsct);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "max")), max);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "maxscroll")), maxscroll);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "nextexe")), nextexe);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "nlct")), nlct);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "nonexistwar")), nonexistwar);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Notepad")), Notepad);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "notepaddir")), notepaddir);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "notepaddisp")), notepaddisp);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "notepadp")), notepadp);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "NotepadReal")), NotepadReal);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "NotepadScroll")), NotepadScroll);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "npbar")), npbar);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "oldcurspos")), oldcurspos);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "olddir")), olddir);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "oldnotepadir")), oldnotepadir);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "oldTextedit")), oldTextedit);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "org")), org);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "orgmode")), orgmode);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "orgt")), orgt);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "paintct")), paintct);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "paintnew")), paintnew);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "paintram")), paintram);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "paintSEL")), paintSEL);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Q-text")), Q-text);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Q-textstart")), Q-textstart);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "realnl")), realnl);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "rec")), rec);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Scanner-CT")), Scanner-CT);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "scroll")), scroll);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "SECONDBAR")), SECONDBAR);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "shift")), shift);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "STATUSBAR")), STATUSBAR);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "tcp")), tcp);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "TextEdit")), TextEdit);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "tmdir")), tmdir);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "tmdirl")), tmdirl);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "TNLctr")), TNLctr);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "TNLLoopCT")), TNLLoopct);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "tryex")), tryex);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "atmpt")), atmpt);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Change")), Change);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cm")), cm);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "cmdlist")), cmdlist);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "dcaps")), dcaps);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Dueness")), Dueness);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "font")), font);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Keys")), Keys);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Letters")), Letters);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "na")), na);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "OFMATRIX")), OFMATRIX);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "recents")), recents);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "Data")), "x");
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "bs1")), bs1);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "bs2")), bs2);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "bs3")), bs3);
+    List.ReplaceItem(Data, List.IndexOf(Name, Operator.Join("c:\bin\ro\var\", "bslast")), bslast);
+}
+
 
 //----- Orphaned blocks -----------------------------------------------------------------------------------------------
 
 Call Real_full_dirfind TEXT(TextEdit);
 
-black;
-
 Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
 Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
 
 Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
 Wait Until Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")]);
 
-a;
+Call virt_rambuffer;
+
+bs3 = 0;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
+
+Call virt_rambuffer;
 
 
 //----- Costumes ------------------------------------------------------------------------------------------------------

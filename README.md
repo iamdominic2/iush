@@ -120,5 +120,5 @@ Again, **NOTE THAT** Domemory save data is **separate**.  It was originally a se
 1.4.13: Fixed some string parsing issues<br>
 1.4.14: Fixed one stray `c:\registry\backspace` when the correct one is `c:\registry\backspacekey`<br>
 1.4.15: Use the linux tty1 intro<br>
-#### Have fun with `iush`, and I hope it can cure your terminal *terminal* anxiety (if you had it)! as much as it cured my boredom when making it! : )
-
+1.4.16: Added linux aliases, cd .., .., and a variables folder
+#### Have fun playing with `iush` lol

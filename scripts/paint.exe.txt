@@ -4,11 +4,11 @@ WhenKeyPressed(left arrow)
 {
     If (domemory.exe == 3)
     {
-        cursor location += -1;
+        cursorlocation += -1;
         Call Ctrl_move(-1);
-        If (cursor location == 0)
+        If (cursorlocation == 0)
         {
-            cursor location += 1;
+            cursorlocation += 1;
         }
     }
 }
@@ -17,11 +17,11 @@ WhenKeyPressed(right arrow)
 {
     If (domemory.exe == 3)
     {
-        cursor location += 1;
+        cursorlocation += 1;
         Call Ctrl_move(1);
-        If (cursor location > (Variable.Length(TextEdit) + 1))
+        If (cursorlocation > (Variable.Length(TextEdit) + 1))
         {
-            cursor location += -1;
+            cursorlocation += -1;
         }
     }
 }
@@ -30,7 +30,7 @@ WhenKeyPressed(home)
 {
     If is compiled?
     {
-        cursor location = 1;
+        cursorlocation = 1;
     }
 }
 
@@ -38,7 +38,7 @@ WhenKeyPressed(end)
 {
     If is compiled?
     {
-        cursor location = (Variable.Length(TextEdit) + 1);
+        cursorlocation = (Variable.Length(TextEdit) + 1);
     }
 }
 
@@ -52,12 +52,12 @@ WhenBroadcastReceived(paint.exe)
     NotepadScroll = 0;
     paintSEL = 21;
     TextEdit = "";
-    cursor location = 1;
-    Command? = 0;
+    cursorlocation = 1;
+    Command = 0;
     LearnMode = 0;
     CURITEM = 1;
     Q-text = "";
-    JOINSTRING STRING = "";
+    JOINSTRINGSTRING = "";
     A-text = "";
     hideANS = 0;
     firstclick = "";
@@ -174,10 +174,10 @@ Define Ctrl_move(string num) (warp=true)
 {
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\shiftkey")])
     {
-        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursor location)) == 0))
+        Repeat Until ((Not ((List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) < 37))) Or (List.IndexOf(Letters, Operator.LetterOf(TextEdit, cursorlocation)) == 0))
         {
-            cursor location += num;
-            If (cursor location == 1)
+            cursorlocation += num;
+            If (cursorlocation == 1)
             {
                 Stop(this script);
             }
@@ -204,14 +204,14 @@ Define INSERT at character(string chr) string(string NEW) oldstring(string OLD) 
 
 Define Joinstring B(string nw) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat ((Variable.Length(TextEdit) - 1))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(TextEdit, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(TextEdit, JOINSTRINGNO));
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
 }
 
 Define Key(string s) (warp=false)
@@ -222,10 +222,10 @@ Define Key(string s) (warp=false)
         {
             If (Data[List.IndexOf(Name, "C:\registry\enterkey")] == s)
             {
-                Call INSERT at character(cursor location) string("☙") oldstring(TextEdit);
-                cursor location += 1;
+                Call INSERT at character(cursorlocation) string("☙") oldstring(TextEdit);
+                cursorlocation += 1;
                 TextEdit = instring;
-                JOINSTRING STRING = instring;
+                JOINSTRINGSTRING = instring;
                 Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\enterkey")])));
             }
             Else
@@ -242,27 +242,27 @@ Define Key(string s) (warp=false)
                     }
                     Else
                     {
-                        If ((INSMODE == 33) And (cursor location < Variable.Length(TextEdit)))
+                        If ((INSMODE == 33) And (cursorlocation < Variable.Length(TextEdit)))
                         {
-                            Call terminal: Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv");
-                            cursor location += 1;
+                            Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv");
+                            cursorlocation += 1;
                         }
                         Else
                         {
-                            If (cursor location == Variable.Length(TextEdit))
+                            If (cursorlocation == Variable.Length(TextEdit))
                             {
                                 Call Joinstring B(s);
                             }
                             Else
                             {
-                                Call terminal: Joinstring text(TextEdit) Location((cursor location - 1)) Increment("") new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv");
+                                Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment("") new(s) terminate("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv") or("cwqc5nhqryiwcwrqv512wqfwfqnjwfqnkwfqnsavckascv");
                             }
                         }
                     }
                     Call Typer color("");
                     List.Add(Keys, s);
-                    cursor location += 1;
-                    TextEdit = JOINSTRING STRING;
+                    cursorlocation += 1;
+                    TextEdit = JOINSTRINGSTRING;
                 }
             }
         }
@@ -374,19 +374,19 @@ Define Megakey (warp=false)
     Call Key(" ");
     If Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")])
     {
-        If (cursor location > 1)
+        If (cursorlocation > 1)
         {
-            Call terminal: Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("") terminate("") or("");
-            TextEdit = JOINSTRING STRING;
+            Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("") terminate("") or("");
+            TextEdit = JOINSTRINGSTRING;
             Call Render("")("");
             Sensing.ResetTimer();
             Wait Until ((Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]))) Or (Sensing.Timer() > 0.4));
             Repeat Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")])))
             {
-                If (cursor location > 1)
+                If (cursorlocation > 1)
                 {
-                    Call terminal: Joinstring text(TextEdit) Location((cursor location - 2)) Increment(1) new("") terminate("") or("");
-                    TextEdit = JOINSTRING STRING;
+                    Call terminal: Joinstring text(TextEdit) Location((cursorlocation - 2)) Increment(1) new("") terminate("") or("");
+                    TextEdit = JOINSTRINGSTRING;
                     Call Render("")("");
                     Sensing.ResetTimer();
                     Wait Until ((Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "C:\registry\backspacekey")]))) Or (Sensing.Timer() > 0.05));
@@ -400,16 +400,16 @@ Define Megakey (warp=false)
     }
     If (is compiled? And Sensing.KeyPressed(delete))
     {
-        Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new("");
-        cursor location += 1;
-        TextEdit = JOINSTRING STRING;
+        Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new("");
+        cursorlocation += 1;
+        TextEdit = JOINSTRINGSTRING;
         Sensing.ResetTimer();
         Wait Until ((Not (Sensing.KeyPressed(delete))) Or (Sensing.Timer() > 0.4));
         Repeat Until (Not (Sensing.KeyPressed(delete)))
         {
-            Call Joinstring text(TextEdit) Location((cursor location - 1)) Increment(1) new("");
-            cursor location += 1;
-            TextEdit = JOINSTRING STRING;
+            Call Joinstring text(TextEdit) Location((cursorlocation - 1)) Increment(1) new("");
+            cursorlocation += 1;
+            TextEdit = JOINSTRINGSTRING;
             Sensing.ResetTimer();
             Wait Until ((Not (Sensing.KeyPressed(delete))) Or (Sensing.Timer() > 0.05));
         }
@@ -418,13 +418,13 @@ Define Megakey (warp=false)
 
 Define notepadkill@(string kill) string(string string) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = n;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = n;
     Repeat (Variable.Length(string))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(string, JOINSTRING NO));
-        If (Operator.LetterOf(string, JOINSTRING NO) == kill)
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(string, JOINSTRINGNO));
+        If (Operator.LetterOf(string, JOINSTRINGNO) == kill)
         {
             Stop(this script);
         }
@@ -433,7 +433,7 @@ Define notepadkill@(string kill) string(string string) (warp=false)
 
 Define NotepadSaveas(string sp) (warp=false)
 {
-    oldcurspos = cursor location;
+    oldcurspos = cursorlocation;
     npbar = "Save as what file? Enter the absolute path";
     oldTextedit = TextEdit;
     TextEdit = "";
@@ -456,7 +456,7 @@ Define NotepadSaveas(string sp) (warp=false)
         {
             If List.ContainsItem(Name, TextEdit)
             {
-                cursor location = 0;
+                cursorlocation = 0;
                 npbar = "File already exists. Replace? Y/N";
                 TextEdit = oldTextedit;
                 Call Render("")("s");
@@ -502,7 +502,7 @@ Define NotepadSaveas(string sp) (warp=false)
             }
         }
     }
-    cursor location = oldcurspos;
+    cursorlocation = oldcurspos;
     Wait Until (Not (Sensing.KeyPressed(Data[List.IndexOf(Name, "c:\registry\enterkey")])));
 }
 
@@ -629,7 +629,7 @@ Define Render(string d)(string s) (warp=true)
     Motion.GoToXY(-235, -155);
     If Operator.Contains(npbar, "enter the absolute path")
     {
-        Call Text(Operator.Join(TextEdit, " ")) italics("") bold("") cursor(1) curspos(cursor location);
+        Call Text(Operator.Join(TextEdit, " ")) italics("") bold("") cursor(1) curspos(cursorlocation);
     }
     Call Paint-Render WB("");
 }
@@ -678,9 +678,9 @@ Define subrender(string d)(string s) (warp=true)
     {
         Call attempt cd("c:\") dry("");
     }
-    If (cursor location < 1)
+    If (cursorlocation < 1)
     {
-        cursor location = 1;
+        cursorlocation = 1;
     }
     Looks.SwitchCostumeTo(NONE);
     Pen.Clear();
@@ -690,28 +690,28 @@ Define subrender(string d)(string s) (warp=true)
 
 Define terminal: Joinstring text(string st) Location(string ct) Increment(string inc) new(string nw) terminate(string end) or(string e2n) (warp=false)
 {
-    JOINSTRING STRING = "";
-    JOINSTRING NO = 0;
+    JOINSTRINGSTRING = "";
+    JOINSTRINGNO = 0;
     Repeat (ct)
     {
-        JOINSTRING NO += 1;
-        If ((Operator.LetterOf(st, JOINSTRING NO) == end) Or (Operator.LetterOf(st, JOINSTRING NO) == e2n))
+        JOINSTRINGNO += 1;
+        If ((Operator.LetterOf(st, JOINSTRINGNO) == end) Or (Operator.LetterOf(st, JOINSTRINGNO) == e2n))
         {
             Stop(this script);
         }
         Else
         {
-            JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+            JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
         }
     }
-    JOINSTRING STRING = Operator.Join(JOINSTRING STRING, nw);
-    JOINSTRING NO += inc;
+    JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, nw);
+    JOINSTRINGNO += inc;
     Repeat (((Variable.Length(st) - ct) - inc))
     {
-        JOINSTRING NO += 1;
-        JOINSTRING STRING = Operator.Join(JOINSTRING STRING, Operator.LetterOf(st, JOINSTRING NO));
+        JOINSTRINGNO += 1;
+        JOINSTRINGSTRING = Operator.Join(JOINSTRINGSTRING, Operator.LetterOf(st, JOINSTRINGNO));
     }
-    cursor location += (0 - (inc + back));
+    cursorlocation += (0 - (inc + back));
 }
 
 Define Text(string text) italics(string italics) bold(string bold) cursor(string curse) curspos(string cup) (warp=true)
@@ -914,10 +914,10 @@ Define Typer color(string n) (warp=true)
 {
     Pen.SetPenColorToColor(Operator.Join("0x", Data[List.IndexOf(Name, "C:\registry\color")]));
     Motion.GoToXY(-235, 170);
-    Call Text(Operator.Join(TextEdit, "   ")) italics("") bold(50) cursor(n) curspos(cursor location);
-    If (cursor location > (Variable.Length(TextEdit) + 1))
+    Call Text(Operator.Join(TextEdit, "   ")) italics("") bold(50) cursor(n) curspos(cursorlocation);
+    If (cursorlocation > (Variable.Length(TextEdit) + 1))
     {
-        cursor location = (Variable.Length(TextEdit) + 1);
+        cursorlocation = (Variable.Length(TextEdit) + 1);
     }
 }
 
