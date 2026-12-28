@@ -2,29 +2,29 @@
 
 A-text = 3
 A-textstart = 439
-aa = 1
-aaa = 0
+aa = !!.txt
+aaa = 7
 ab = 
 ac = random.exe
 act = 932
-actPATH = c:\readme.txt
+actPATH = c:\iush\help\!!.txt
 ad = copy c:\hello.bmp d.bmp
-andfinder = 5
+andfinder = 1
 arrc = 3
 backspace = down arrow
-bedit = c:\bin\ro\var\notepaddisp☙c:\bin\ro\var\notepadp☙c:\bin\ro\var\NotepadReal☙c:\bin\ro\var\NotepadScroll☙c:\bin\ro\var\npbar☙c:\bin\ro\var\OFMATRIX☙c:\bin\ro\var\oldcurspos☙c:\bin\ro\var\oldddir☙c:\bin\ro\var\oldnotepadir☙c:\bin\ro\var\oldTextedit☙c:\bin\ro\var\org☙c:\bin\ro\var\orgmode☙c:\bin\ro\var\orgt☙c:\bin\ro\var\paintct☙c:\bin\ro\var\paintnew☙c:\bin\ro\var\paintram☙c:\bin\ro\var\paintsel☙c:\bin\ro\var\Q-text☙c:\bin\ro\var\Q-textstart☙c:\bin\ro\var\realnl☙c:\bin\ro\var\rec☙c:\bin\ro\var\recents☙c:\bin\ro\var\Scanner-CT☙c:\bin\ro\var\scroll☙c:\bin\ro\var\SECONDBAR☙c:\bin\ro\var\shift☙c:\bin\ro\var\STATUSBAR☙c:\bin\ro\var\tcp☙c:\bin\ro\var\TextEdit☙c:\bin\ro\var\tmdir☙c:\bin\ro\var\tmdirl☙c:\bin\ro\var\TNLctr☙c:\bin\ro\var\TNLLoopct☙c:\bin\ro\var\tryex☙☙c:\>c:\bin\ro\var\oldTextedit☙
-Bold = 0
+bedit =  
+Bold = 
 bs1 = 333
-bs2 = 1
-bs3 = 4
-bslast = 3
+bs2 = 3
+bs3 = 3
+bslast = 13
 CARDID = 1
 cc = 0
 cccca = csacasacs
-cccccc = 5
+cccccc = 1
 clipb = c:\bin\ro\var\oldTextedit
 Command = 0
-Count = 27
+Count = 28
 counta = 0
 Counter = 40
 Counting = 0
@@ -34,8 +34,8 @@ cursorlocation = 1
 cursposb = 21
 cvalue = #Use X to exit Regedit.exe 
 dd1 = 0
-dd2 = 135
-dd3 = 27
+dd2 = 146
+dd3 = 28
 domemory.exe = 0
 Down = 0
 dte = 
@@ -43,7 +43,7 @@ dtl = 0
 EDITMODE = 0
 EDITQONLY = 0
 emacs = 1
-exenow = cd ..
+exenow = 0
 factor_b = 21
 fcc = 119
 Finaltext = DOMEMORY v1.4 ███------------------------------------------------------------------------------E)dit Q)uestion A)nswer G)o To P)rev N)ext L)earn R)eset C)reate Ctrl+V)Paste T)rade Q&A  D)uplicate -)Delete S)uspend Ctrl+C)Leave Ctrl+X)Exit editing mode------------------------------------------------------------------------------
@@ -51,14 +51,14 @@ firstclick =
 Gotodialog = 0
 hideANS = 0
 INSMODE = 0
-instring = cat c:\bin\ro\var\oldTextedit
+instring = 
 Italics = 0
-JOINSTRINGNO = 3
+JOINSTRINGNO = 2
 JOINSTRINGSTRING = 
 jssb = var
 lastclick = 
 LearnMode = 0
-lettr = 216
+lettr = 224
 lsct = 0
 max = 0
 maxscroll = 0
@@ -66,27 +66,27 @@ nextexe =
 nlct = 0
 nonexistwar = 0
 Notepad = 0
-notepaddir = c:\readme.txt
-notepaddisp = This is a terminal for Scratch! In honour of Aayush. For help, type help for alist of commands and help [command] for further information.
+notepaddir = c:\iush\help\!!.txt
+notepaddisp = !!: Executes your previous command
 notepadp = 7
-NotepadReal = 154
+NotepadReal = 163
 NotepadScroll = 0
-npbar = Ctrl+V)Paste Ctrl+I)Open Ctrl+Shift+S)Save Ctrl+A)Save As Ctrl+C)Leave @79/138
+npbar = Ctrl+V)Paste Ctrl+I)Open Ctrl+Shift+S)Save Ctrl+A)Save As Ctrl+C)Leave @35
 oldcurspos = 21
-olddir = c:\
+olddir = c:\iush\help
 oldnotepadir = ::
 oldTextedit = acsacsaicsacssas asas 
-org = cd ..
-orgmode = cd
+org = 0
+orgmode = 0
 orgt = ☙c:\hello.bmp
 paintct = 2301
 paintnew = 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000g0000000000000000000000000000000000000000000000000000000000gg0000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000gggg00000000000000000000000g00000000000000000000000000ggggg000g00000000000000000000g000g00000000000000000000000000000000g0000000000000000000000g00gg00000000000000000000000000000000000000000000000g00000000000g000000000000000000000000000000000000000000000g0000000ggg000g0000000000000000000000000000000000000000000g000000000000000gg0000000000000000000000000000000000000000g00000000000000000gg000000000000000000000000000000000000000g0000000000000000000gg0000000000000000000000000000000000000g000000000000000g00000ggggggg000000000000000000000000000000g00000000000000g0000000000000000000000000000000000000000000g000000000000gg00000000000000000000000000000000000000000000ggggg0000000g00000000000000000000000000000000000000000000000000000ggggg00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 paintram = 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000g0000000000000000000000000000000000000000000000000000000000gg0000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000gggg00000000000000000000000g00000000000000000000000000ggggg000g00000000000000000000g000g00000000000000000000000000000000g0000000000000000000000g00gg00000000000000000000000000000000000000000000000g00000000000g000000000000000000000000000000000000000000000g0000000ggg000g0000000000000000000000000000000000000000000g000000000000000gg0000000000000000000000000000000000000000g00000000000000000gg000000000000000000000000000000000000000g0000000000000000000gg0000000000000000000000000000000000000g000000000000000g00000ggggggg000000000000000000000000000000g00000000000000g0000000000000000000000000000000000000000000g000000000000gg00000000000000000000000000000000000000000000ggggg0000000g00000000000000000000000000000000000000000000000000000ggggg00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 paintSEL = 7
-Q-text = ☙iush Version 1.4.16 (Interactive User Shell Environment Prerelease)☙Kernel 1.4.16-400 on fbcon (tty1)☙
+Q-text = ☙iush Version 1.4.17 (Interactive User Shell Environment Prerelease)☙Kernel 1.4.17-400 on fbcon (tty1)☙
 Q-textstart = 330
 realnl = 0
-rec = 5
+rec = 3
 Scanner-CT = 1
 scroll = 0
 SECONDBAR = 
@@ -107,8 +107,8 @@ zlastsec = 109
 atmpt = { }
 Change = { }
 cm = { 
-    iush Version 1.4.16 (Interactive User Shell Environment Prerelease)
-    Kernel 1.4.16-400 on fbcon (tty1)
+    iush Version 1.4.17 (Interactive User Shell Environment Prerelease)
+    Kernel 1.4.17-400 on fbcon (tty1)
     
 }
 cmdlist = { }
@@ -132,27 +132,27 @@ Data = {
     iush: is a directory
     iush: is a directory
     control
-    supported commands: cd pwd c: dir find md rd set type copy del echo cls date time color help exit
-    cls: Clear all output text from screen
-    pwd: Print the current working directory path
-    cd [path]: change the current working directory
+    supported commands: cd pwd c: dir find md rd set type copy del echo cls date  time color help exit bg lsblk reboot !! sudo whoami shutdown
+    cls: Clear all output text from screen. Alias: clear, ^l
+    pwd: Print the current working directory path. Alias: .
+    cd [path]: change the current working directory. cd .. to go to parent        directory. Alias: chdir
     iush: is a directory
     iush: is a directory
-    rd [directory]: deletes an empty directory (rd /s to recursively delete its☙contents)
+    rd [directory]: deletes an empty directory (rd /s to recursively delete its☙contents) Alias: rmdir
     c: :switch back to root drive c:
-    set [file] [value]: creates or updates a file with text content
-    rd /s [directory]: recursively delete a directory
-    del [file]: deletes a file
+    set [file] [value]: creates or updates a file with text content. Alias: touch
+    rd /s [directory]: recursively delete a directory. Alias: rmdir /s
+    del [file]: deletes a file. Alias: rm
     echo [text]: prints text to the screen
     date: Outputs the current date in Day DD/MM/YYYY format.
     time: Outputs the current time formatted as HH:MM:SS.
-    color [hex code]: change the color of the text
-    help [command]: Looks up and displays help files located ☙inc:\iush\[topic].txt.
+    color [hex code]: change the color of the text. Alias: colour
+    help [command]: Looks up and displays help files located in☙c:\iush\[topic].txt. Alias: man
     #emh3iscanjIHKBcsiaubobuCBUXCBJK
     This is a terminal for Scratch! In honour of Aayush. For help, type help for alist of commands and help [command] for further information.
     bg black&color 00ff00&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&c:\registry\random.exe&
     iush: is a directory
-    4920
+    21901
     find [string]: find files or directory containing a string
     #T0JAExiN2j2wbK3S635cc6Njxd7ZQtTzjNb2uE6TVQnDpPBndQ5MhyqNU3wn8ap4WdgNkxLKzDXiX T43ccri0636Kkkak45rt3GSrAeUvEwAx51R6UnLT1qHm8BQVL3CpSvfucYRWp6hX6i393Uz52K6mK 4ah6zKqUppnVxeq50eTGFr4geF6tjFJAiJz6kXzyf2iSDv52AGHWZCag6iHD6DWgjmFApFBcSb9Rc mXa75XA5yzvTRZHnQqgu2DU2f4RXmk2r79AivC0rQ4pfxhyefD3S7hgBXBnB7jKL06JT4qqMH01wY LA6jYrarXLtbaCq8SJDvezwd4McLqnAeExnTFmQVSCwmdzkR7PmvB8d8VfGVFNJmpG0vwatd9AyR4 8FN98fmtvfW9Ww0tK84QQuURMDnAGy5RMxcF2Gi6mgiYg4QDC9ykaZ9f9LVgi3MqSh31n8RdkqCFN 9JL5CSu7qUCQn2eVWn2GQGCExSncANBH1UJ1nKvErvcWd4p18HMf6Rp8TA3nG7Gac4DrRjUpC2HNH XRtNtfDMpmDauU4c2GfWDmWUhZwMmUDvxRiE2cb2RmXShf7nP3eCdGmYecZjgn4b4icV0KcMapHvA SfT8A2MBR98yYaUhzm2XtKjJhp00ExmJuEgPB8NDebHHJwS49MqM4R9LEf0B4fGxSzqeBcHyuYUeL S1zqSDCKnG1mH2mJWx2an5fMVqfgu5NX8eyQAmvUqruPrxWmRkYX71X6r0PtLxE9GEBTEnjHPXrKB&nOTePad.exE
     On Scratch, by default, use ] for Shift, use < for Backspace, and ^ for Control
@@ -160,59 +160,59 @@ Data = {
     iush: is a directory
     #Pvg2xQ5129qxwfB3xdNGH0uwt7rpma8v6FtjUHaCbkzgRJuA4pHyPSa7ccHpvBe3gDxxXYEuAkp2F QYVffH7hWMh3FugiXAZV0aAvCf1ew2YnWZuQAmvS246YXtnjnj1rxG3V6JEQH2dT1QjmH0UdSZqBt KTmfzudTYMraUhGum9xAXFGzHPnX7bXQJKMw8Xpf5w6mcXTzh6Kre4D1uuWfA7m4e2W3HqJ4HA44Y 3KSttq58TNq0airzfequB9GtbGnUmHdTDShPDia4cGPtrG2YyGRxGgfUyWx2r8d2pT0cNMx7e5ESh aAezBMV87QfxCWkc54KHTE9b0w3qe91tXdP710cwx0KhhfyRVJRhZhRTLRMh5wPk9upg9PkwVm8mx qNrxfJ7rzbEqvuP2SBUxJYH4uCzEut6nBcgurKVNc2LEFQ28Yi6hi67FpMEDnub2MbzbXthA3ZjEn j4yHUFxC7nCQpZjr2uZSEntJ1bw7feKbtvNBEdbj6JKCEUv6FHFWupdyTzkbEdkmDqYvy63z8EKpb BHz6P87nZ1w4CR5YLFZZGjkaA1HL57Znw0T3uF9Wryxkce7HaUn0aP3jkJjfbeRctDv2xvKvVj4fB 42BBiDaCwVzfeGeK1qxSpHu20F4aWEfPPXciTPgcNCmGqnvZRWA3CYxPygvbRNgTauS414ctfUztV aBvUcy1E9TvDLbgnzuVVQHiUYGyDw14adMBiV3FqfSTdg1m2ZUzN4fQcLz17jCxF4dBLrPTGEALJq&pAiNt.exE
     c:\bin\ro\var\oldTextedit
-    c:\
-    dir: lists the subdirectories and subfiles in the working directory
-    md [directory]: Makes an empty directory (folder)
-    copy [file] [new]: Copies a file (not a folder)
+    c:\iush\help
+    dir: lists the files and folders in the working directory. dir /s to list all contents. Alias: ls
+    md [directory]: Makes an empty directory (folder). Alias: mkdir
+    copy [file] [new]: Copies a file (not a folder). Alias: cp
     exit: terminates the iush terminal (lol)
     #zdMUSWduYnqYpS8Rv00EUGtkXP8yFvRZAKY8PymV1gV2btiM616N7NpyYKWJpe73JATVNtxz9M7q1 ewa0YfytSe8Hc21YKBQuktvUyUtEm8AUwEEn5y78MpC19MxGxggpj0jtQjZnDQW60dtqK3ZGwwBYG 13u41RveHHLhtPScf9aJqg8vhJuUHgfrTttSBhaihzB550vQEwGUF8RqajGwziwYSyB8Y7xkPZHZG JNxGJe9cRixgu4ZP8gp0AAUvbz0ecPK2cNbrRKz2FdrL6cWiryfaGrdShEn7DzCnP1jv7qNGPkzKe GTz65edXwBeJnih0F0qjVByv8GxrdSDHTMYreERhyV7LyErTeZde6H03uJjTFg84035t4MXRWte0E FhHJphXign1xJWbZCeYfE8c7iJwUCFL4R7i2FqXTn9QGvVKWUWLLAGQVCSzp53J6XJu76Mn7X9Cum Tc2bytG9tEdfTLZTgd9v1CMbZCzyUYRkkAU8f3idjwefbcMFaYwm0N6pkeHna6mwNN5byk2KjnHB3 muY7e4iT54cduYDkAn2t7kXDbrB06ev90kUc7h9qH7MrNhV91v80UzU94ACKYGzwJQNH917QJAxGH dAJNRyUggfGy4pnrWZVfXTbwVy5xGSRrQYzd5xzUuJZXjk9yg3hwdzgxZJLK4JvTu9MjUmicW7Yzb PRkrGR5YG0JqAq2UMvgwK1FuSribf9zUXfE3ndrF74dHMnBk2Zm4EZhDA4SjYy74QXwNEJFeut1Qf&dOmEmOrY.eXE
     bg blue&color ffffff&echo :(&echo A problem has been detected and the screen has become blue to prevent damage  to your computer.&echo &echo A Secret process crucial to system operation has been unexpectedly run!&echo If this is the first time you run this program screen, congrats!&echo If this screen appears again, follow these steps:&echo &echo Check to make sure any new fun Scratch Operating Systems aren't so bad that   they deserve to be continually have pain inflicted on them. &echo If this is a new installation, check your brain for any new software you may  need apart from this. &echo &echo If problems continue, disable or remove any urge to run c:\program\bsod.exe. &echo If you need to use Safe Mode to remove or disable unreasonable urges, press   Alt+F4 to enter Digital Detox mode, select the best-use location of your      mental RAM, and touch grass.&echo &echo &echo &echo
-    type [text or file]: outputs the text in the command, but if it matches a filename, outputs the file contents instead.
-    cd [path]: change the current working directory☙cls: Clear all output text from screen☙color [hex code]: change the color of the text☙copy [file] [new]: Copies a file (not a folder)☙date: Outputs the current date in Day DD/MM/YYYY format.☙del [file]: deletes a file☙dir: lists the subdirectories and subfiles in the working directory☙echo [text]: prints text to the screen☙exit: terminates the iush terminal (lol)☙help [command]: Looks up and displays help files located in☙c:\iush\[topic].txt.☙md [directory]: Makes an empty directory (folder)☙pwd: Print the current working directory path☙rd [directory]: deletes an empty directory (rd /s to recursively delete its ☙contents)☙time: Outputs the current time formatted as HH:MM:SS.☙type [text or file]: outputs the text in the command, but if it matches a filename, outputs the file contents instead.☙
+    type [text or file]: outputs the text in the command, but if it matches a filename, outputs the file contents instead. Alias: cat
+    cd [path]: change the current working directory☙cls: Clear all output text from screen☙color [hex code]: change the color of the text☙copy [file] [new]: Copies a file (not a folder)☙date: Outputs the current date in Day DD/MM/YYYY format.☙del [file]: deletes a file☙dir: lists the subdirectories and subfiles in the working directory☙echo [text]: prints text to the screen☙exit: terminates the iush terminal (lol)☙help [command]: Looks up and displays help files located in☙c:\iush\[topic].txt.☙md [directory]: Makes an empty directory (folder)☙pwd: Print the current working directory path☙rd [directory]: deletes an empty directory (rd /s to recursively delete its ☙contents)☙time: Outputs the current time formatted as HH:MM:SS.☙type [text or file]: outputs the text in the command, but if it matches a filename, outputs the file contents instead.☙exit: Exit the terminal☙sudo [command]: run a command as admin.☙reboot: reboot the system.☙!!: re-run previous command.☙lsblk: list block devices☙bg [background no.]: change background color☙whoami: prints who you are☙shutdown: shuts down the system.
     iush: is a directory
     iush: is a directory
-    3
+    122
     439
-    1
-    0
+    !!.txt
+    7
     
     random.exe
     932
-    c:\readme.txt
+    c:\iush\help\!!.txt
     copy c:\hello.bmp d.bmp
-    5
+    2
     3
     
     down arrow
-    c:\bin\ro\var\notepaddisp☙c:\bin\ro\var\notepadp☙c:\bin\ro\var\NotepadReal☙c:\bin\ro\var\NotepadScroll☙c:\bin\ro\var\npbar☙c:\bin\ro\var\OFMATRIX☙c:\bin\ro\var\oldcurspos☙c:\bin\ro\var\oldddir☙c:\bin\ro\var\oldnotepadir☙c:\bin\ro\var\oldTextedit☙c:\bin\ro\var\org☙c:\bin\ro\var\orgmode☙c:\bin\ro\var\orgt☙c:\bin\ro\var\paintct☙c:\bin\ro\var\paintnew☙c:\bin\ro\var\paintram☙c:\bin\ro\var\paintsel☙c:\bin\ro\var\Q-text☙c:\bin\ro\var\Q-textstart☙c:\bin\ro\var\realnl☙c:\bin\ro\var\rec☙c:\bin\ro\var\recents☙c:\bin\ro\var\Scanner-CT☙c:\bin\ro\var\scroll☙c:\bin\ro\var\SECONDBAR☙c:\bin\ro\var\shift☙c:\bin\ro\var\STATUSBAR☙c:\bin\ro\var\tcp☙c:\bin\ro\var\TextEdit☙c:\bin\ro\var\tmdir☙c:\bin\ro\var\tmdirl☙c:\bin\ro\var\TNLctr☙c:\bin\ro\var\TNLLoopct☙c:\bin\ro\var\tryex☙☙c:\>c:\bin\ro\var\oldTextedit☙
-    0
+     
+    ls
     333
-    1
-    4
     3
+    3
+    13
     1
     0
     csacasacs
-    5
+    1
     
     c:\bin\ro\var\oldTextedit
-    iush Version 1.4.16 (Interactive User Shell Environment Prerelease) Kernel 1.4.16-400 on fbcon (tty1) 
+    iush Version 1.4.17 (Interactive User Shell Environment Prerelease) Kernel 1.4.17-400 on fbcon (tty1)  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99971726 0.0283%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99971455 0.0285%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99971188 0.0288%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99970922 0.0291%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99970656 0.0293%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99970391 0.0296%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99970124 0.0299%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99969858 0.0301%  c:\>lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99969593 0.0304%  c:\>lsblk && lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99969304 0.0307%   NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99969304 0.0307%  c:\>lsblk & lsblk & lksblk & lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968968 0.031%  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968968 0.031%  ERROR: Command not found. To see a list of commands, type Help. For a detailedlist of what each command does, type Help /a.  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968968 0.031%  c:\>lsblk & lsblk & lksblk & lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968328 0.0317%  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968329 0.0317%  ERROR: Command not found. To see a list of commands, type Help. For a detailedlist of what each command does, type Help /a.  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99968328 0.0317%  c:\>lsblk & lsblk & lsblk & lsblk NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99967683 0.0323%  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99967682 0.0323%  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99967682 0.0323%  NAME           FSTYPE  FSVER   MOUNTPOINTS FSAVAIL  FSUSE% rambf-virtkvfs ramkvfs kvfs1.0 c:\         99967683 0.0323%  c:\>cd iush  c:\iush>ls [c:\iush\help]  c:\iush>cd help  c:\iush\help>!! iush: fatal: directory non-existent   c:\iush\help>touch !!.txt  c:\iush\help>ls c:\iush\help\.txt c:\iush\help\cls.txt c:\iush\help\pwd.txt c:\iush\help\cd.txt c:\iush\help\rd.txt c:\iush\help\c:.txt c:\iush\help\set.txt c:\iush\help\rd /s.txt c:\iush\help\del.txt c:\iush\help\echo.txt c:\iush\help\date.txt c:\iush\help\time.txt c:\iush\help\color.txt c:\iush\help\help.txt c:\iush\help\find.txt c:\iush\help\scratchkeys.txt c:\iush\help\dir.txt c:\iush\help\md.txt c:\iush\help\copy.txt c:\iush\help\exit.txt c:\iush\help\type.txt c:\iush\help\/a.txt c:\iush\help\!!.txt 
     
     0
-    27
-    0
+    31
+    20
     40
     0
     0
     1
-    1
+    15
     21
     #Use X to exit Regedit.exe 
     x
     0111010001100011111110001100011000100000 1111010001100011111010001100011111000000 0111110000100001000010000100000111100000 1111010001100011000110001100011111000000 1111110000100001111010000100001111100000 1111110000100001111010000100001000000000 0111110000100001001110001100010111100000 1000110001100011111110001100011000100000 0111000100001000010000100001000111000000 0011100010000100001000010100100110000000 1000110010101001100010100100101000100000 1000010000100001000010000100001111100000 1000111011101011000110001100011000100000 1000111001101011001110001100011000100000 0111010001100011000110001100010111000000 1111010001100011111010000100001000000000 0111010001100011000110101100100110100000 1111010001100011111010100100101000100000 0111110000100000111000001000011111000000 1111100100001000010000100001000010000000 1000110001100011000110001100010111000000 1000110001100011000110001010100010000000 1000110001100011000110101110111000100000 1000110001010100010001010100011000100000 1000110001010100010000100001000010000000 1111100001000100010001000100001111100000
     0
     0
-    27
+    31
     0
     0
     
@@ -221,7 +221,7 @@ Data = {
     0
     0
     1
-    cd ..
+    ls
     21
     119
     DOMEMORY v1.4 ███------------------------------------------------------------------------------E)dit Q)uestion A)nswer G)o To P)rev N)ext L)earn R)eset C)reate Ctrl+V)Paste T)rade Q&A  D)uplicate -)Delete S)uspend Ctrl+C)Leave Ctrl+X)Exit editing mode------------------------------------------------------------------------------
@@ -230,16 +230,16 @@ Data = {
     0
     0
     0
-    cat c:\bin\ro\var\oldTextedit
-    thing
-    3
     
+    thing
+    13
+    notepad !!.txt
     var
     
     
     0
     a b c d e f g h i j k l m n o p q r s t u v w x y z 1 2 3 4 5 6 7 8 9 0 ! # $ % ^ & * ( ) _ - = [ ] { } | \ / : ; < > , . ? ' " ~ `   + 吧 了      @ ❤ ⩢  ☙
-    216
+    248
     0
     0
     0
@@ -260,30 +260,57 @@ Data = {
     thing
     ::
     acsacsaicsacssas asas 
-    cd ..
-    cd
+    ls
+    ls
     ☙c:\hello.bmp
     2301
     00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000g0000000000000000000000000000000000000000000000000000000000gg0000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000gggg00000000000000000000000g00000000000000000000000000ggggg000g00000000000000000000g000g00000000000000000000000000000000g0000000000000000000000g00gg00000000000000000000000000000000000000000000000g00000000000g000000000000000000000000000000000000000000000g0000000ggg000g0000000000000000000000000000000000000000000g000000000000000gg0000000000000000000000000000000000000000g00000000000000000gg000000000000000000000000000000000000000g0000000000000000000gg0000000000000000000000000000000000000g000000000000000g00000ggggggg000000000000000000000000000000g00000000000000g0000000000000000000000000000000000000000000g000000000000gg00000000000000000000000000000000000000000000ggggg0000000g00000000000000000000000000000000000000000000000000000ggggg00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000g0000000000000000000000000000000000000000000000000000000000gg0000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000000000000000000000000000000g00000000000000000000000000000000gggg00000000000000000000000g00000000000000000000000000ggggg000g00000000000000000000g000g00000000000000000000000000000000g0000000000000000000000g00gg00000000000000000000000000000000000000000000000g00000000000g000000000000000000000000000000000000000000000g0000000ggg000g0000000000000000000000000000000000000000000g000000000000000gg0000000000000000000000000000000000000000g00000000000000000gg000000000000000000000000000000000000000g0000000000000000000gg0000000000000000000000000000000000000g000000000000000g00000ggggggg000000000000000000000000000000g00000000000000g0000000000000000000000000000000000000000000g000000000000gg00000000000000000000000000000000000000000000ggggg0000000g00000000000000000000000000000000000000000000000000000ggggg00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     7
-    ☙iush Version 1.4.16 (Interactive User Shell Environment Prerelease)☙Kernel 1.4.16-400 on fbcon (tty1)☙
+    ☙rambf-virtkvfs ramkvfs kvfs1.0 c:\         99967683 0.0323%☙☙c:\>cd iush☙☙c:\iush>ls☙[c:\iush\help]☙☙c:\iush>cd help☙☙c:\iush\help>!!☙iush: fatal: directory non-existent☙☙☙c:\iush\help>touch !!.txt☙☙c:\iush\help>ls☙c:\iush\help\.txt☙c:\iush\help\cls.txt☙c:\iush\help\pwd.txt☙c:\iush\help\cd.txt☙c:\iush\help\rd.txt☙c:\iush\help\c:.txt☙c:\iush\help\set.txt☙c:\iush\help\rd /s.txt☙c:\iush\help\del.txt☙c:\iush\help\echo.txt☙c:\iush\help\date.txt☙c:\iush\help\time.txt☙c:\iush\help\color.txt☙c:\iush\help\help.txt☙c:\iush\help\find.txt☙c:\iush\help\scratchkeys.txt☙c:\iush\help\dir.txt☙c:\iush\help\md.txt☙c:\iush\help\copy.txt☙c:\iush\help\exit.txt☙c:\iush\help\type.txt☙c:\iush\help\/a.txt☙c:\iush\help\!!.txt☙
     330
     0
-    5
-    
+    20
+    lsblk lsblk lsblk lsblk lsblk lsblk lsblk lsblk lsblk lsblk && lsblk lsblk & lsblk & lksblk & lsblk lsblk & lsblk & lksblk & lsblk lsblk & lsblk & lsblk & lsblk cd iush ls cd help !! touch !!.txt ls
     1
-    0
+    82
     
     up arrow
     [PRESENT]   Day=0  ID=1  Int=1  Due=0 (0.01)  Streak=0  AF=2.5 
     000000000000000000000000000000000000000000000000000000000000000000a00000000000e0000f00000000000000000000000000000000000000a00a00000000000e0000f00000000000000000000000000000000000000a00a00000000000e0000f00000000000000000000000000000000000000a00a0000dddd000e0000f00000000000000000000000000000000000000aaaa000dd00dd00e0000f0000kk00000000000000000000000000000000a00a000d00dd000e0000f000k00k0000000000000000000000000000000a00aa00ddd00000e0000f000k000k000000000000000000000000000000a000a000ddd0000e0000f00k0000k000000000000000000000000000000a000a00000ddd0000000f00kk000k0000000000000000000000000000000000000000000000000000000kkkk00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000t00000000l000000c00000000000000000000000000p000000000000000t00000000l000000c0000000000000p00000000000p0000000000000000t00000000l000000c00000000000000p000000000p00000000000000000t00000000l000000c00000000000000p000000000p0rrrr000000000000t000000l0l000000c00000000000000p00000000pp0r00r000s0ssss000t0000ll0ll000000c000000000000000p000p000p00r00r000sss000000t0000l000l000000c000000000000000p00ppp0p000r00r000s00000000t0000l000l000000c000000000000000p00p0p0p000r00r000s00000000t0000ll00l00000000000000000000000pp000pp0000rr0000s00000000t00000ll0l00000000000000000000000pp000000000000000s00000000t0000000ll00000000000000000000000p0000000000000000s000000000000000000000000c0000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    
+    notepad !!.txt
     c:\bin\scratchfallback.exe
     26
     0
     0
     0
+    iush Version 1.5.0 (Interactive User Shell Environment Prerelease)
+    Kernel 1.5.0-400 on fbcon (tty1)
+    
+    !!: Executes your previous command
+    sudo [command]: Executes a command as root
+    whoami: Outputs who you are.
+    reboot: Restarts the system. Alias: restart
+    restart: Restarts the system. Alias: reboot
+    lsblk: Lists the block(s) of the virtual file system.
+    bg [background no.]: Changes the background color. Alias: bgcolor, bgcolour
+    bgcolor [background no.]: Changes the background color. Alias: bg, bgcolour
+    bgcolour [background no.]: Changes the background color. Alias: bg, bgcolor
+    touch [file] [value]: creates or updates a file with text content. Alias: set
+    clear: Clear all output text from screen. Alias: cls, ^l
+    ^l: Clear all output text from screen. Alias: cls, clear
+    .: Print the current working directory path. Alias: pwd
+    chdir [path]: change the current working directory. cd .. to go to     parent directory. Alias: cd
+    rmdir [directory]: deletes an empty directory (rmdir /s to recursively delete its contents) Alias: rd
+    rmdir /s [directory]: recursively delete a directory. Alias: rd /s
+    rm [file]: deletes a file. Alias: del
+    colour [hex code]: change the color of the text. Alias: color
+    man [command]: Looks up and displays help files located in☙c:\iush\[topic].txt. Alias: help
+    mkdir [directory]: Makes an empty directory (folder). Alias: md
+    cp [file] [new]: Copies a file (not a folder). Alias: copy
+    cat [text or file]: outputs the text in the command, but if it matches a file name, outputs the file contents instead. Alias: type
+    ls: lists the files and folders in the working directory. dir /s to list all contents. Alias: dir
+    shutdown: shuts down the system.
 }
 dcaps = { 
     0111010001100011111110001100011000100000
@@ -661,6 +688,33 @@ Name = {
     c:\bin\ro\var\TNLctr
     c:\bin\ro\var\TNLLoopct
     c:\bin\ro\var\tryex
+    c:\bin\ro\var\ver1
+    c:\bin\ro\var\ver2
+    c:\bin\ro\var\verbl
+    c:\iush\help\!!.txt
+    c:\iush\help\sudo.txt
+    c:\iush\help\whoami.txt
+    c:\iush\help\reboot.txt
+    c:\iush\help\restart.txt
+    c:\iush\help\lsblk.txt
+    c:\iush\help\bg.txt
+    c:\iush\help\bgcolor.txt
+    c:\iush\help\bgcolour.txt
+    c:\iush\help\touch.txt
+    c:\iush\help\clear.txt
+    c:\iush\help\^l.txt
+    c:\iush\help\..txt
+    c:\iush\help\chdir.txt
+    c:\iush\help\rmdir.txt
+    c:\iush\help\rmdir /s.txt
+    c:\iush\help\rm.txt
+    c:\iush\help\colour.txt
+    c:\iush\help\man.txt
+    c:\iush\help\mkdir.txt
+    c:\iush\help\cp.txt
+    c:\iush\help\cat.txt
+    c:\iush\help\ls.txt
+    c:\iush\help\shutdown.txt
 }
 OFMATRIX = { 
     4.36
@@ -866,7 +920,7 @@ OFMATRIX = {
 }
 recents = { }
 Right Click: Import/Export data --- = { 
-    9858.4830576968
+    9858.6815880671
     0.01
     player0764
     1.781
@@ -875,73 +929,73 @@ Right Click: Import/Export data --- = {
     How to go to the next page?
     N or PageDown
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to go to the previous page?
     P or PageUp
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to edit texts?
     E, Q, or A
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to insert a new line in text editing?
     Shift+Enter
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     REMEMBER TO SAVE & LOAD YOUR LEARNING! HOW?
     Right Click top-right corner -> Import or Export
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     What is spreading cards over time?
     Spaced repetition
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     What is it when you are tested on this material?
     Active recall, or retrieval practice
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to delete an item?
     Minus (-)
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to add a new item?
     C
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to exit the program?
     Ctrl+C
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How to exit text editing?
     Ctrl+X
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
     How do you get tested on this material?
     L
     1
-    9858.4830576968
+    9858.6815880671
     0
     2.5
 }

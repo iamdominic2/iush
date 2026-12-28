@@ -2,7 +2,7 @@
 
 ![Conhost](screenshots/conhost.png)
 
-**"VIRTUALIZE" IN YOUR BROWSER: https://iamdominic2.github.io/iush/**
+**Run in your browser: https://iamdominic2.github.io/iush/**
 
 Scratch link: https://scratch.mit.edu/projects/1369594616/ (Due to technical limitations, use `[` for Backspace, `]` for Shift, and `^` for Ctrl on Scratch.)
 
@@ -11,25 +11,7 @@ Command-line emulator built from scratch in Scratch - stretching it to the limit
 Rendering is done by pen framebuffer that clears the whole screen each frame.
 
 Supported commands:<BR>
-`cd [directory]`: Change your working directory<BR>
-`pwd`: Output your working directory<BR>
-`c:`: Change your working directory to the `c:` root<BR>
-`dir [directory]`: List **all** files and subdirectories in the directory<BR>
-`md [name]`: Makes a new directory with your selected name.<BR>
-`del [file]`: Deletes a file (not a directory)<BR>
-`rd [directory]`: Removes an empty directory. Use `rd /s [directory]` to remove a non-empty directory (**and all files and subdirectories in the directory**)<BR>
-`set [file] [text]`: Changes the file's data to the text string you input<BR>
-`echo [text]`: Outputs the text back to you<BR>
-`type [text or file]`: Outputs text back to you; however, if you input an existing file path, it outputs the file's contents back to you<BR>
-`copy [file] [new path]`: Copies a file to the new path (the original will not be erased)<BR>
-`cls`: Clears the screen - especially useful when it's too bloated or laggy!<BR>
-`date`: Outputs the date in DAYOFWEEK DD/MM/YYYY format. E.g. Monday 17/8/2026.<BR>
-`time`: Outputs the 24-hour current time in HH:MM:SS. For instance, 20:25:19.<BR>
-`color [hex]`: Changes the color of the text (6-digit hex; if it becomes black due to a typo of an invalid command or an input of `000000`, blind-type something like `color ffffff` and it would fix itself) <BR>
-`help`: Gives a list of commands, from `c:\iush\help\.txt`. Use `help /a` if you need to know what each command does.<BR>
-`help [command]`: Gives help with the command, from `c:\iush\help\[COMMANDNAME].txt`<BR>
-`find [string]`: Searches for a file or directory with a string in its name.<BR>
-`exit`: Exits the terminal.<BR>
+cd [path]: change the current working directory<br>cls: Clear all output text from screen<br>color [hex code]: change the color of the text<br>copy [file] [new]: Copies a file (not a folder)<br>date: Outputs the current date in Day DD/MM/YYYY format.<br>del [file]: deletes a file<br>dir: lists the subdirectories and subfiles in the working directory<br>echo [text]: prints text to the screen<br>exit: terminates the iush terminal (lol)<br>help [command]: Looks up and displays help files located in<br>c:\iush\[topic].txt.<br>md [directory]: Makes an empty directory (folder)<br>pwd: Print the current working directory path<br>rd [directory]: deletes an empty directory (rd /s to recursively delete its <br>contents)<br>time: Outputs the current time formatted as HH:MM:SS.<br>type [text or file]: outputs the text in the command, but if it matches a filename, outputs the file contents instead.<br>exit: Exit the terminal<br>sudo [command]: run a command as admin.<br>reboot: reboot the system.<br>!!: re-run previous command.<br>lsblk: list block devices<br>bg [background no.]: change background color<br>whoami: prints who you are<br>shutdown: shuts down the system.
 
 Built-in programs or scripts (Type the full path in the terminal to execute it! You can even write your own with `set` or `Notepad.exe`. <BR>
 c:\program\matrixrain.exe<BR>
@@ -38,8 +20,6 @@ c:\program\notepad.exe (Command: `Notepad [optional: file]` )<BR>
 c:\program\paint.exe (Command: `Paint [optional: file]` )<BR>
 c:\program\regedit.exe (Command: `Regedit`)<BR>
 c:\program\bsod.exe
-
-*Alternative drives are not supported (for now)*
  
 ### Command line basics
 1. No news is good news! Rather, it's like a teacher - if the shell starts talking back to you, you know you've done something wrong.
@@ -50,9 +30,9 @@ c:\program\bsod.exe
 
 ## Domemory
 ![Presentation](screenshots/presentation.png)
-Classic spaced repetition active recall - Maybe the first of its kind on Scratch! For students and learners alike, if you are too lazy to install Anki, you can do it straight from the Browser!
+Classic spaced repetition active recall - Maybe the first of its kind on Scratch
 
-* Pre-trained modified SuperMemo 5 spaced repetition algorithm (SuperMemo 2 was too boring to code!) - with bilinear interpolation of the Absolute Factors (`AF`) (also known as Ease Factor or Ease in some other spaced repeititon apps)
+* Pre-trained SuperMemo-5-ish-like spaced repetition algorithm - with bilinear interpolation of the Absolute Factors (`AF`) (also known as Ease Factor or Ease in some other spaced repeititon apps)
 * No modern corporate "gamification" bloat - focus purely on the pragmatism of self-testing!
 * Cherish the wisdom of your new knowledge! <BR>
 * SM-5 optimal factor matrix derived from 26,631 repetitions of me using SuperMemo itself:<BR>
@@ -85,13 +65,13 @@ A painting program with 22 different colors. I learned how to convert color data
 
 Note that to prevent massive file sizes and extreme lag (Scratch engine has to re-render it every frame!), I had to make the pixels somewhat big; however, it is still usable to an extent. 
 
-***AHA! Moment***: If you hate the fact that it's in `terminal black`, and would like it to look more "light mode" paper candy, a single keystroke of W will do the trick!
+If you hate the fact that it's in `terminal black`, and would like it to look more "light mode" paper candy, a single keystroke of W will do the trick!
 
 ## Regedit
 ![Regedit](screenshots/regedit.png)
 A program allowing you to edit the name and data of registry members. In other operating systems, the file system is quite abstracted from the registry; however, in this one, it is combined into one: the **`Name`** and the **`Data`**.
 
-***WARNING***: There is no telling what would happen if you mess up a Name or a Value. (You might have to reload the page.) Better to `Export` the Registry Member Lists just to be on the safe side. (More on that later.)
+There is no telling what would happen if you mess up a Name or a Value. (You might have to reload the page.) Better to `Export` the Registry Member Lists just to be on the safe side. (More on that later.)
 
 ### Experiment!
 Opening text files in Paint will result in some weird colors due to the bitmap conversion, and vice versa.
@@ -120,5 +100,6 @@ Again, **NOTE THAT** Domemory save data is **separate**.  It was originally a se
 1.4.13: Fixed some string parsing issues<br>
 1.4.14: Fixed one stray `c:\registry\backspace` when the correct one is `c:\registry\backspacekey`<br>
 1.4.15: Use the linux tty1 intro<br>
-1.4.16: Added linux aliases, cd .., .., and a variables folder
+1.4.16: Added linux aliases, cd .., .., and a variables folder<br>
+1.5.0: Added linux `BASH` aliases, sudo, !!, whoami, reboot, shutdown, lsblk and detailed documentation
 #### Have fun playing with `iush` lol
